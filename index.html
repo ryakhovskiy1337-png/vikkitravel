@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vikki Travel — Личный подбор туров от Виктории Ряховской</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root{--primary:#1464dc;--accent:#f0648c;--dark:#001428;--teal:#0078a0;--light:#e8f4fd;}
+    *{scroll-behavior:smooth;box-sizing:border-box;}
+    body{font-family:'Segoe UI',sans-serif;color:#1a1a2e;margin:0;}
+    .navbar{background:rgba(0,20,40,.92)!important;backdrop-filter:blur(10px);padding:12px 0;}
+    .navbar-brand{font-size:1.7rem;font-weight:900;letter-spacing:-.5px;color:#fff!important;text-decoration:none;}
+    .navbar-brand span{color:var(--accent);}
+    .nav-link{color:rgba(255,255,255,.85)!important;font-weight:500;transition:.2s;}
+    .nav-link:hover{color:var(--accent)!important;}
+    .nav-edu{color:var(--accent)!important;font-weight:700;}
+    .btn-accent{background:var(--accent);color:#fff;border:none;padding:.75rem 2rem;border-radius:50px;font-weight:700;font-size:1rem;transition:.2s;display:inline-block;text-decoration:none;}
+    .btn-accent:hover{background:#d94070;color:#fff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(240,100,140,.4);}
+    .btn-outline-w{border:2px solid #fff;color:#fff;padding:.75rem 2rem;border-radius:50px;font-weight:600;background:transparent;transition:.2s;text-decoration:none;display:inline-block;}
+    .btn-outline-w:hover{background:rgba(255,255,255,.15);color:#fff;}
+    .hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(135deg,rgba(0,20,40,.78),rgba(20,100,220,.55)),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800') center/cover no-repeat;}
+    .hero h1{font-size:clamp(2.2rem,5.5vw,4rem);font-weight:900;line-height:1.15;}
+    .hero-stat{background:rgba(255,255,255,.12);border-radius:16px;padding:1rem 1.5rem;text-align:center;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);}
+    .hero-stat .num{font-size:2.2rem;font-weight:900;color:var(--accent);}
+    .hero-stat .label{font-size:.85rem;color:rgba(255,255,255,.8);margin-top:2px;}
+    section{padding:90px 0;}
+    .section-label{color:var(--primary);font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:1px;}
+    .section-title{font-size:2.1rem;font-weight:900;margin-bottom:.4rem;}
+    .divider{width:60px;height:4px;background:var(--accent);border-radius:2px;margin:.6rem auto 2.5rem;}
+    .about-img{border-radius:24px;object-fit:cover;width:100%;max-height:480px;box-shadow:0 16px 48px rgba(20,100,220,.25);}
+    .about-badge{background:var(--accent);color:#fff;border-radius:50px;padding:.4rem 1.2rem;font-size:.85rem;font-weight:700;display:inline-block;}
+    .feature-card{background:#fff;border-radius:20px;padding:2rem 1.5rem;box-shadow:0 4px 24px rgba(0,0,0,.07);text-align:center;transition:.25s;height:100%;}
+    .feature-card:hover{transform:translateY(-8px);box-shadow:0 12px 36px rgba(20,100,220,.15);}
+    .feature-icon{width:72px;height:72px;border-radius:50%;background:var(--light);display:inline-flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:1.1rem;}
+    .tour-card{border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1);transition:.25s;height:100%;}
+    .tour-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(0,0,0,.18);}
+    .tour-card img{width:100%;height:210px;object-fit:cover;}
+    .tour-body{padding:1.2rem;background:#fff;}
+    .badge-hot{font-size:.75rem;border-radius:8px;padding:3px 10px;font-weight:700;background:#e63946;color:#fff;}
+    .badge-new{font-size:.75rem;border-radius:8px;padding:3px 10px;font-weight:700;background:var(--teal);color:#fff;}
+    .price-tag{font-size:1.3rem;font-weight:900;color:var(--primary);}
+    .steps-section{background:var(--light);}
+    .step-num{width:58px;height:58px;background:linear-gradient(135deg,var(--primary),var(--teal));color:#fff;border-radius:50%;font-size:1.5rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;box-shadow:0 6px 20px rgba(20,100,220,.3);}
+    .form-section{background:linear-gradient(135deg,var(--dark) 0%,#0a2a5e 100%);}
+    .form-section .form-control,.form-section .form-select{border-radius:12px;padding:.8rem 1.1rem;border:2px solid transparent;transition:.2s;}
+    .form-section .form-control:focus,.form-section .form-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,100,140,.2);}
+    footer{background:var(--dark);color:rgba(255,255,255,.7);padding:60px 0 28px;}
+    footer a{color:rgba(255,255,255,.6);text-decoration:none;transition:.2s;}
+    footer a:hover{color:var(--accent);}
+    .social-btn{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;transition:.2s;}
+    .social-btn:hover{background:var(--accent);color:#fff;}
+    .wa-btn{position:fixed;bottom:28px;right:28px;z-index:9999;}
+    .wa-btn a{width:60px;height:60px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;box-shadow:0 6px 20px rgba(37,211,102,.5);transition:.2s;text-decoration:none;}
+    .wa-btn a:hover{transform:scale(1.1);}
+    #toast{position:fixed;bottom:100px;right:28px;z-index:9999;background:#155a15;color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;display:none;box-shadow:0 6px 24px rgba(0,0,0,.2);max-width:320px;}
+    .training-section{background:linear-gradient(135deg,#f4f8fe 0%,#e8f0ff 100%);}
+    .training-card{background:#fff;border-radius:28px;padding:2.5rem;box-shadow:0 12px 48px rgba(20,100,220,.15);border-top:5px solid var(--accent);position:relative;overflow:hidden;}
+    .training-price{font-size:3.2rem;font-weight:900;color:var(--primary);line-height:1;}
+    .training-check{color:var(--accent);font-size:1.1rem;}
+    .step-dot{min-width:36px;height:36px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.95rem;}
+    /* СЛАЙДЕР ОТЗЫВОВ */
+    .reviews-section{background:#f4f8fe;overflow:hidden;}
+    .reviews-track-wrap{overflow:hidden;position:relative;}
+    .reviews-track-wrap::before,.reviews-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;}
+    .reviews-track-wrap::before{left:0;background:linear-gradient(to right,#f4f8fe,transparent);}
+    .reviews-track-wrap::after{right:0;background:linear-gradient(to left,#f4f8fe,transparent);}
+    .reviews-track{display:flex;gap:24px;width:max-content;animation:scrollReviews 40s linear infinite;}
+    .reviews-track:hover{animation-play-state:paused;}
+    @keyframes scrollReviews{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+    .review-card{background:#fff;border-radius:20px;padding:1.6rem;box-shadow:0 4px 18px rgba(0,0,0,.07);width:320px;min-width:320px;flex-shrink:0;}
+    .review-card .stars{color:#f4a01c;font-size:1rem;margin-bottom:.5rem;}
+    .review-card .review-text{font-size:.9rem;color:#444;line-height:1.6;margin-bottom:1rem;}
+    .review-card .review-img{width:100%;border-radius:12px;object-fit:cover;max-height:180px;margin-bottom:.8rem;cursor:pointer;transition:.2s;}
+    .review-card .review-img:hover{opacity:.9;transform:scale(1.01);}
+    .review-card .reviewer{display:flex;align-items:center;gap:12px;}
+    .review-card .reviewer-avatar{width:40px;height:40px;min-width:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1rem;}
+    .review-card .reviewer-name{font-weight:700;font-size:.9rem;}
+    .review-card .reviewer-meta{font-size:.78rem;color:#888;}
+    /* Просмотр скриншота */
+    #imgPreviewModal .modal-body{padding:0;background:#000;border-radius:0 0 16px 16px;}
+    #imgPreviewModal img{width:100%;border-radius:0 0 16px 16px;}
+    /* ===== МОДУЛЬ 1: ФЕЙД-КАРТОЧКИ ===== */
+    .reviews-fade-section{background:linear-gradient(135deg,#001428 0%,#0a2a5e 100%);padding:90px 0;}
+    .reviews-fade-wrap{position:relative;min-height:260px;max-width:860px;margin:0 auto;}
+    .fade-card{position:absolute;top:0;left:0;right:0;opacity:0;transition:opacity .85s ease,transform .85s ease;pointer-events:none;transform:translateY(14px) scale(.98);}
+    .fade-card.active{opacity:1;pointer-events:auto;transform:translateY(0) scale(1);}
+    .fade-card.prev{opacity:0;transform:translateY(-14px) scale(.98);}
+    .fade-card-inner{background:rgba(255,255,255,.07);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.13);border-radius:24px;padding:2rem 2.4rem;display:flex;align-items:center;gap:1.8rem;}
+    @media(max-width:600px){.fade-card-inner{flex-direction:column;gap:1rem;padding:1.4rem;}}
+    /* Маленький аватар-кружок вместо большого фото */
+    .fade-card-avatar{width:64px;min-width:64px;height:64px;border-radius:50%;object-fit:cover;border:2.5px solid var(--accent);box-shadow:0 0 0 5px rgba(240,100,140,.18);flex-shrink:0;}
+    .fade-card-avatar-placeholder{width:64px;min-width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:#fff;border:2.5px solid var(--accent);box-shadow:0 0 0 5px rgba(240,100,140,.18);flex-shrink:0;}
+    .fade-card-body{flex:1;}
+    .fade-card-stars{color:#f4a01c;font-size:1rem;margin-bottom:.5rem;}
+    .fade-card-text{font-size:1rem;color:rgba(255,255,255,.88);line-height:1.72;margin-bottom:.9rem;font-style:italic;}
+    .fade-card-text::before{content:open-quote;font-size:2.5rem;color:var(--accent);line-height:0;vertical-align:-.5em;margin-right:3px;}
+    .fade-card-text::after{content:close-quote;font-size:2.5rem;color:var(--accent);line-height:0;vertical-align:-.5em;margin-left:3px;}
+    .fade-card-name{font-weight:800;color:#fff;font-size:.95rem;}
+    .fade-card-meta{color:rgba(255,255,255,.48);font-size:.8rem;}
+    .fade-dots{display:flex;justify-content:center;gap:10px;margin-top:28px;}
+    .fade-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:.3s;border:none;padding:0;}
+    .fade-dot.active{background:var(--accent);transform:scale(1.35);}
+    /* ===== МОДУЛЬ 2: БЕГУЩАЯ ЛЕНТА ===== */
+    .reviews-scroll-section{background:#f4f8fe;overflow:hidden;padding:70px 0;}
+    .reviews-track-wrap{overflow:hidden;position:relative;}
+    .reviews-track-wrap::before,.reviews-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;}
+    .reviews-track-wrap::before{left:0;background:linear-gradient(to right,#f4f8fe,transparent);}
+    .reviews-track-wrap::after{right:0;background:linear-gradient(to left,#f4f8fe,transparent);}
+    .reviews-track{display:flex;gap:22px;width:max-content;animation:scrollReviews 48s linear infinite;}
+    .reviews-track:hover{animation-play-state:paused;}
+    @keyframes scrollReviews{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+    .review-card{background:#fff;border-radius:18px;padding:1.4rem;box-shadow:0 4px 16px rgba(0,0,0,.07);width:290px;min-width:290px;flex-shrink:0;}
+    .review-card .stars{color:#f4a01c;font-size:.9rem;margin-bottom:.45rem;}
+    .review-card .review-text{font-size:.84rem;color:#444;line-height:1.6;margin-bottom:.9rem;}
+    /* Маленькое фото — квадратное, как скриншот */
+    .review-card .review-thumb{width:100%;height:130px;object-fit:cover;border-radius:10px;margin-bottom:.7rem;cursor:pointer;transition:.2s;}
+    .review-card .review-thumb:hover{opacity:.88;transform:scale(1.01);}
+    .review-card .reviewer{display:flex;align-items:center;gap:9px;}
+    .review-card .reviewer-avatar{width:34px;height:34px;min-width:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;}
+    .review-card .reviewer-name{font-weight:700;font-size:.83rem;}
+    .review-card .reviewer-meta{font-size:.73rem;color:#999;}
+    /* EXIT POPUP */
+    #exitPopup{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;}
+    #exitPopup.show{display:flex;}
+    .exit-overlay{position:absolute;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);}
+    .exit-box{position:relative;z-index:1;background:#fff;border-radius:28px;padding:2.6rem 2.2rem;max-width:460px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:popIn .35s cubic-bezier(.34,1.56,.64,1);}
+    @keyframes popIn{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+    .exit-emoji{font-size:3rem;display:block;margin-bottom:.5rem;}
+    .exit-box h3{font-size:1.55rem;font-weight:900;color:var(--dark);margin-bottom:.5rem;}
+    .exit-box p{color:#666;font-size:.95rem;margin-bottom:1.3rem;line-height:1.6;}
+    .exit-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#bbb;transition:.2s;line-height:1;}
+    .exit-close:hover{color:#333;}
+    .exit-box .form-control{border-radius:12px;padding:.75rem 1rem;border:2px solid #e0e0e0;}
+    .exit-box .form-control:focus{border-color:var(--accent);box-shadow:none;}
+    /* STICKY CTA */
+    #stickyCta{position:fixed;bottom:0;left:0;right:0;z-index:9998;background:linear-gradient(90deg,#001428,#0a2a5e);padding:11px 24px;display:flex;align-items:center;justify-content:center;gap:16px;transform:translateY(100%);transition:transform .4s ease;box-shadow:0 -4px 24px rgba(0,0,0,.3);}
+    #stickyCta.visible{transform:translateY(0);}
+    #stickyCta p{margin:0;color:rgba(255,255,255,.85);font-size:.93rem;}
+    #stickyCta p strong{color:#fff;}
+    .sticky-close{background:none;border:none;color:rgba(255,255,255,.3);font-size:1.3rem;cursor:pointer;margin-left:4px;transition:.2s;flex-shrink:0;line-height:1;}
+    .sticky-close:hover{color:#fff;}
+    @media(max-width:600px){#stickyCta{flex-wrap:wrap;gap:8px;padding:10px 14px;}#stickyCta p{font-size:.8rem;width:100%;text-align:center;}}
+    /* ====== ОТЗЫВЫ ФЕЙД ====== */
+    .reviews-fade-section{background:linear-gradient(135deg,#001428 0%,#0a2a5e 100%);padding:80px 0;}
+    .reviews-fade-wrap{position:relative;min-height:260px;max-width:860px;margin:0 auto;}
+    .fade-card{position:absolute;inset:0;opacity:0;transition:opacity .85s ease,transform .85s ease;pointer-events:none;transform:translateY(14px) scale(.98);}
+    .fade-card.active{opacity:1;pointer-events:auto;transform:none;}
+    .fade-card.prev{opacity:0;transform:translateY(-14px) scale(.98);}
+    .fade-card-inner{background:rgba(255,255,255,.07);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:2rem 2.4rem;display:flex;align-items:flex-start;gap:1.8rem;}
+    @media(max-width:600px){.fade-card-inner{flex-direction:column;gap:1rem;padding:1.4rem;}}
+    .fade-av{width:68px;min-width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);box-shadow:0 0 0 6px rgba(240,100,140,.18);flex-shrink:0;}
+    .fade-av-ph{width:68px;min-width:68px;height:68px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:#fff;border:3px solid var(--accent);}
+    .fade-stars{color:#f4a01c;font-size:1rem;margin-bottom:.5rem;letter-spacing:.1em;}
+    .fade-text{font-size:1rem;color:rgba(255,255,255,.9);line-height:1.75;margin-bottom:.8rem;font-style:italic;}
+    .fade-text::before{content:'"';font-size:2.2rem;color:var(--accent);line-height:0;vertical-align:-.5em;margin-right:2px;}
+    .fade-text::after{content:'"';font-size:2.2rem;color:var(--accent);line-height:0;vertical-align:-.5em;margin-left:2px;}
+    .fade-name{font-weight:800;color:#fff;font-size:.95rem;}
+    .fade-meta{color:rgba(255,255,255,.45);font-size:.8rem;margin-top:.15rem;}
+    .fade-arrows{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:28px;}
+    .fade-arrow{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.3rem;cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center;}
+    .fade-arrow:hover{background:var(--accent);border-color:var(--accent);transform:scale(1.1);}
+    .fade-dots{display:flex;gap:10px;align-items:center;}
+    .fade-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:.3s;border:none;padding:0;flex-shrink:0;}
+    .fade-dot.active{background:var(--accent);transform:scale(1.4);}
+    .fade-counter{color:rgba(255,255,255,.4);font-size:.85rem;min-width:54px;text-align:center;}
+    /* ====== ОТЗЫВЫ ЛЕНТА ====== */
+    .reviews-scroll-section{background:#f4f8fe;overflow:hidden;padding:70px 0 50px;}
+    .reviews-track-wrap{overflow:hidden;position:relative;}
+    .reviews-track-wrap::before,.reviews-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none;}
+    .reviews-track-wrap::before{left:0;background:linear-gradient(to right,#f4f8fe,transparent);}
+    .reviews-track-wrap::after{right:0;background:linear-gradient(to left,#f4f8fe,transparent);}
+    .reviews-track{display:flex;gap:20px;width:max-content;animation:scrollR 50s linear infinite;}
+    .reviews-track:hover{animation-play-state:paused;}
+    @keyframes scrollR{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+    .review-card{background:#fff;border-radius:20px;padding:1.4rem;box-shadow:0 4px 18px rgba(0,0,0,.08);width:290px;min-width:290px;flex-shrink:0;}
+    .review-card .rc-stars{color:#f4a01c;font-size:.9rem;margin-bottom:.4rem;}
+    .review-card .rc-text{font-size:.84rem;color:#444;line-height:1.65;margin-bottom:.8rem;}
+    .review-card .rc-thumb{width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:.7rem;}
+    .review-card .rc-row{display:flex;align-items:center;gap:10px;}
+    .review-card .rc-av{width:34px;height:34px;min-width:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.84rem;}
+    .review-card .rc-name{font-weight:700;font-size:.84rem;color:#1a1a2e;}
+    .review-card .rc-meta{font-size:.73rem;color:#999;}
+    /* ====== EXIT POPUP ====== */
+    #exitPopup{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;}
+    #exitPopup.show{display:flex;}
+    .exit-overlay{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);}
+    .exit-box{position:relative;z-index:1;background:#fff;border-radius:28px;padding:2.6rem 2.2rem;max-width:460px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:popIn .35s cubic-bezier(.34,1.56,.64,1);}
+    @keyframes popIn{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+    .exit-emoji{font-size:3rem;display:block;margin-bottom:.5rem;}
+    .exit-box h3{font-size:1.5rem;font-weight:900;color:var(--dark);margin-bottom:.4rem;}
+    .exit-box p{color:#666;font-size:.95rem;margin-bottom:1.2rem;line-height:1.6;}
+    .exit-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#bbb;}
+    .exit-close:hover{color:#333;}
+    /* ====== STICKY CTA ====== */
+    #stickyCta{position:fixed;bottom:0;left:0;right:0;z-index:9998;background:linear-gradient(90deg,#001428,#0a2a5e);padding:12px 24px;display:flex;align-items:center;justify-content:center;gap:16px;transform:translateY(100%);transition:transform .4s ease;box-shadow:0 -4px 20px rgba(0,0,0,.3);}
+    #stickyCta.visible{transform:translateY(0);}
+    #stickyCta p{margin:0;color:rgba(255,255,255,.85);font-size:.93rem;}
+    #stickyCta p strong{color:#fff;}
+    .sticky-close{background:none;border:none;color:rgba(255,255,255,.3);font-size:1.3rem;cursor:pointer;margin-left:4px;}
+    .sticky-close:hover{color:#fff;}
+    @media(max-width:600px){#stickyCta{flex-wrap:wrap;gap:8px;padding:10px 12px;}#stickyCta p{font-size:.8rem;width:100%;text-align:center;}}
+      100% { transform: translateX(-50%); }
+    }
+    /* Бегущая строка с логотипами туроператоров */
+      100% { transform: translateX(-50%); }
+    }
+      background: linear-gradient(90deg, #f8fcff, #e8f4fd);
+      padding: 12px 0;
+      margin: 20px 0 0;
+      border-top: 1px solid rgba(20,100,220,0.15);
+      border-bottom: 1px solid rgba(20,100,220,0.15);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+      display: inline-block;
+    }
+      display: inline-block;
+      margin: 0 25px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #333;
+    }
+      margin-right: 6px;
+      font-size: 1.2rem;
+    }
+    /* Бегущая строка с туроператорами */
+      100% { transform: translateX(-50%); }
+    }
+      background: linear-gradient(90deg, #f8fcff, #e8f4fd);
+      padding: 15px 0;
+      margin-top: 30px;
+      border-top: 2px solid rgba(20,100,220,0.1);
+      border-bottom: 2px solid rgba(20,100,220,0.1);
+      overflow: hidden;
+      white-space: nowrap;
+      width: 100%;
+    }
+    .operators-track {
+      display: inline-block;
+      font-size: 1.2rem;
+    }
+    .operators-track span {
+      display: inline-block;
+      margin: 0 30px;
+      font-weight: 600;
+    }
+    .op-name {
+      font-weight: 800;
+    }
+    /* Бегущая строка с туроператорами */
+    .tour-logos-marquee {
+      background: linear-gradient(90deg, #f8fcff, #e8f4fd);
+      padding: 12px 0;
+      margin-top: 25px;
+      border-top: 1px solid rgba(20,100,220,0.2);
+      border-bottom: 1px solid rgba(20,100,220,0.2);
+      overflow: hidden;
+      white-space: nowrap;
+      width: 100%;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: scrollMarquee 30s linear infinite;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .marquee-track span {
+      display: inline-block;
+      margin: 0 8px;
+    }
+    .marquee-track .separator {
+      color: var(--accent);
+      font-weight: 900;
+      margin: 0 12px;
+    }
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+  
+    /* Улучшенные шаги "Как мы работаем" */
+    .step-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 12px 30px rgba(20,100,220,0.08);
+      transition: all 0.3s ease;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .step-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(20,100,220,0.15);
+    }
+    .step-number {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 10px 25px rgba(20,100,220,0.3);
+      position: relative;
+      z-index: 2;
+    }
+    .step-icon {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .step-card h5 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+      color: var(--dark);
+    }
+    .step-card p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+    .step-card::before {
+      content: "";
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 100px;
+      height: 100px;
+      background: rgba(20,100,220,0.03);
+      border-radius: 50%;
+      z-index: 1;
+    }
+    .steps-section {
+      background: #f4f8fe;
+    }
+  
+  </style>
+  <!-- Яндекс.Метрика -->
+  <script type="text/javascript">
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+   ym(ВАSH_ID_МЕТРИКИ,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/ВАSH_ID_МЕТРИКИ" style="position:absolute;left:-9999px;" alt=""/></div></noscript>
+  <!-- /Яндекс.Метрика -->
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Vikki<span>Travel</span></a>
+    <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <i class="fa fa-bars"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-1 align-items-center">
+        <li><a class="nav-link px-3" href="#about">О Виктории</a></li>
+        <li><a class="nav-link px-3" href="#tours">Направления</a></li>
+        <li><a class="nav-link px-3" href="#how">Как работаем</a></li>
+        <li><a class="nav-link px-3 nav-edu" href="#training">🎓 Обучение</a></li>
+        <li><a class="nav-link px-3" href="#reviews">Отзывы</a></li>
+        <li><a class="nav-link px-3" href="#contact">Контакты</a></li>
+        <li class="ms-2"><a href="#form" class="btn btn-accent btn-sm px-4">Подобрать тур</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- HERO -->
+<section class="hero text-white" id="home">
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <p class="section-label text-warning mb-2"><i class="fa fa-star me-1"></i>Персональный подбор туров от эксперта</p>
+        <h1 class="text-white mb-3">Хотите на море, но боитесь<br/><span style="color:var(--accent)">попасть в плохой отель?</span><br/>Виктория Ряховская подберёт тур<br/>за 15 минут — лично и без переплат</h1>
+        <p class="mb-4 fs-5 opacity-90">30 стран, 3 000 проверенных отелей, 5 000 счастливых туристов.<br/>Не реклама — личный опыт. Я сама была там, где отправлю вас.</p>
+        <div class="d-flex flex-wrap gap-3 mb-5">
+          <a href="#form" class="btn btn-accent fs-6">Подобрать мой тур <i class="fa fa-arrow-right ms-2"></i></a>
+          <a href="tel:+79658010940" class="btn btn-outline-w fs-6"><i class="fa fa-phone me-2"></i>+7 965 801-09-40</a>
+        </div>
+        <div class="row g-3">
+          <div class="col-4"><div class="hero-stat"><div class="num">30+</div><div class="label">стран лично<br/>посещено</div></div></div>
+          <div class="col-4"><div class="hero-stat"><div class="num">3 000</div><div class="label">отелей<br/>проверено</div></div></div>
+          <div class="col-4"><div class="hero-stat"><div class="num">5 000</div><div class="label">туристов<br/>отправлено</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- О ВИКТОРИИ -->
+<section id="about">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5"><img src="startlogo.jpg" alt="Виктория Ряховская — Vikki Travel" class="about-img"/></div>
+      <div class="col-lg-7">
+        <span class="about-badge mb-3 d-inline-block">Основатель Vikki Travel</span>
+        <h2 class="section-title mt-2">Виктория Ряховская — эксперт,<br/>которому доверяют</h2>
+        <div class="divider" style="margin-left:0;"></div>
+        <p class="text-muted fs-5 mb-3">Я не подбираю туры по каталогам. Каждое направление, каждый отель — я проверила лично и сотрудничаю <strong>только с проверенными туроператорами</strong> (Pegas Touristik, Coral Travel, Anex Tour, Fun&Sun, PAC Group, Библио Глобус). За годы работы я побывала в <strong>30 странах</strong>, изучила <strong>3 000 отелей</strong> и точно знаю, где вас ждёт настоящий отдых, а где — красивые фото и разочарование.</p>
+        <p class="text-muted fs-5 mb-4">Более <strong>5 000 туристов</strong> уже вернулись домой счастливыми и возвращаются снова. Благодаря прямым контрактам с ведущими туроператорами я гарантирую лучшие цены и надёжность. Когда вы выбираете Vikki Travel — вы выбираете личного эксперта, который несёт ответственность за ваш отдых.</p>
+        <div class="d-flex flex-wrap gap-4">
+          <div class="d-flex align-items-center gap-2"><span style="color:var(--accent);font-size:1.4rem;">✔</span><span>Только проверенные отели</span></div>
+          <div class="d-flex align-items-center gap-2"><span style="color:var(--accent);font-size:1.4rem;">✔</span><span>Честные рекомендации</span></div>
+          <div class="d-flex align-items-center gap-2"><span style="color:var(--accent);font-size:1.4rem;">✔</span><span>На связи 24/7</span></div>
+        </div>
+        <!-- БЕГУЩАЯ СТРОКА С ТУРОПЕРАТОРАМИ -->
+        <div class="tour-logos-marquee">
+          <div class="marquee-track">
+            <span>PEGAS Touristik</span> <span class="separator">•</span>
+            <span>CORAL Travel</span> <span class="separator">•</span>
+            <span>ANEX Tour</span> <span class="separator">•</span>
+            <span>Fun&Sun</span> <span class="separator">•</span>
+            <span>PAC Group</span> <span class="separator">•</span>
+            <span>Библио Глобус</span> <span class="separator">•</span>
+            <!-- повтор для непрерывности -->
+            <span>PEGAS Touristik</span> <span class="separator">•</span>
+            <span>CORAL Travel</span> <span class="separator">•</span>
+            <span>ANEX Tour</span> <span class="separator">•</span>
+            <span>Fun&Sun</span> <span class="separator">•</span>
+            <span>PAC Group</span> <span class="separator">•</span>
+            <span>Библио Глобус</span> <span class="separator">•</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ФУТЕР -->
+<!-- КАК РАБОТАЕМ -->
+<section id="how" class="steps-section">
+  <div class="container text-center">
+    <p class="section-label">Просто и быстро</p>
+    <h2 class="section-title">Как мы работаем</h2>
+    <div class="divider mx-auto"></div>
+    <div class="row g-4">
+      <div class="col-md-3"><div class="step-num">1</div><h5>Заявка</h5><p class="text-muted small">Оставляете заявку — Виктория Ряховская свяжется с вами лично</p></div>
+      <div class="col-md-3"><div class="step-num">2</div><h5>Подбор</h5><p class="text-muted small">Исходя из вашего запроса подбираем 3 лучших варианта</p></div>
+      <div class="col-md-3"><div class="step-num">3</div><h5>Оформление</h5><p class="text-muted small">Берём на себя визы, страховку и все документы</p></div>
+      <div class="col-md-3"><div class="step-num">4</div><h5>Отдыхаете!</h5><p class="text-muted small">Вы отдыхаете, мы остаёмся на связи 24/7</p></div>
+    </div>
+  </div>
+</section>
+<!-- ПРЕИМУЩЕСТВА -->
+<section style="background:#f4f8fe;">
+  <div class="container text-center">
+    <p class="section-label">Почему выбирают нас</p>
+    <h2 class="section-title">Vikki Travel — это не просто агентство</h2>
+    <div class="divider mx-auto"></div>
+    <div class="row g-4">
+      <div class="col-md-3 col-sm-6"><div class="feature-card"><div class="feature-icon mx-auto">🌍</div><h5>30 стран лично</h5><p class="text-muted small">Виктория Ряховская сама объездила все направления и знает каждый курорт изнутри.</p></div></div>
+      <div class="col-md-3 col-sm-6"><div class="feature-card"><div class="feature-icon mx-auto">🏨</div><h5>3 000 отелей</h5><p class="text-muted small">Мы не предложим отель, в котором сами бы не остановились.</p></div></div>
+      <div class="col-md-3 col-sm-6"><div class="feature-card"><div class="feature-icon mx-auto">💎</div><h5>Без переплат</h5><p class="text-muted small">Прямые контракты с туроператорами — лучшая цена без скрытых наценок.</p></div></div>
+      <div class="col-md-3 col-sm-6"><div class="feature-card"><div class="feature-icon mx-auto">🤝</div><h5>Личная ответственность</h5><p class="text-muted small">Виктория Ряховская лично курирует каждую поездку и остаётся на связи во время тура.</p></div></div>
+    </div>
+  </div>
+</section>
+<!-- ОТЗЫВЫ МОДУЛЬ 1: ФЕЙД -->
+<section id="reviews" class="reviews-fade-section">
+  <div class="container text-center mb-5">
+    <p class="section-label" style="color:var(--accent);">Отзывы туристов</p>
+    <h2 class="section-title text-white">Они уже побывали на мечте</h2>
+    <div class="divider mx-auto"></div>
+    <p class="text-white-50">Реальные клиенты Виктории Ряховской — реальные впечатления</p>
+  </div>
+  <div class="container">
+    <div class="reviews-fade-wrap" id="fadereviewsWrap"></div>
+    <div class="fade-arrows">
+      <button class="fade-arrow" onclick="goFade((_fadeIdx-1+_fadeArr.length)%_fadeArr.length)">&#8592;</button>
+      <div class="fade-dots" id="fadeDots"></div>
+      <span class="fade-counter" id="fadeCounter">1 / 6</span>
+      <button class="fade-arrow" onclick="goFade((_fadeIdx+1)%_fadeArr.length)">&#8594;</button>
+    </div>
+  </div>
+</section>
+<!-- НАПРАВЛЕНИЯ -->
+<section id="tours">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-label">Куда отправим вас</p>
+      <h2 class="section-title">Популярные направления</h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6"><div class="tour-card"><img src="turkey.jpg" alt="Турция"/><div class="tour-body"><div class="d-flex justify-content-between align-items-center mb-1"><h5 class="mb-0">🇹🇷 Турция</h5><span class="badge-hot">ХИТ</span></div><p class="text-muted small mb-2">Анталья, Бодрум, Кемер · Ultra All Inclusive</p><div class="d-flex justify-content-between align-items-center"><span class="price-tag">от 55 000 ₽</span><a href="#form" class="btn btn-accent btn-sm">Выбрать</a></div></div></div></div>
+      <div class="col-lg-4 col-md-6"><div class="tour-card"><img src="egypt.jpg" alt="Египет"/><div class="tour-body"><div class="d-flex justify-content-between align-items-center mb-1"><h5 class="mb-0">🇪🇬 Египет</h5><span class="badge-hot">ХИТ</span></div><p class="text-muted small mb-2">Хургада, Шарм-эль-Шейх · All Inclusive</p><div class="d-flex justify-content-between align-items-center"><span class="price-tag">от 42 000 ₽</span><a href="#form" class="btn btn-accent btn-sm">Выбрать</a></div></div></div></div>
+      <div class="col-lg-4 col-md-6"><div class="tour-card"><img src="maldives.jpg" alt="Мальдивы"/><div class="tour-body"><div class="d-flex justify-content-between align-items-center mb-1"><h5 class="mb-0">🇲🇻 Мальдивы</h5><span class="badge-new">ЛЮКС</span></div><p class="text-muted small mb-2">Виллы над водой · Приватный пляж</p><div class="d-flex justify-content-between align-items-center"><span class="price-tag">от 180 000 ₽</span><a href="#form" class="btn btn-accent btn-sm">Выбрать</a></div></div></div></div>
+      <div class="col-lg-4 col-md-6"><div class="tour-card"><img src="uae.jpg" alt="ОАЭ"/><div class="tour-body"><div class="d-flex justify-content-between align-items-center mb-1"><h5 class="mb-0">🇦🇪 ОАЭ</h5><span class="badge-new">ПРЕМИУМ</span></div><p class="text-muted small mb-2">Дубай, Абу-Даби · 5★ отели</p><div class="d-flex justify-content-between align-items-center"><span class="price-tag">от 95 000 ₽</span><a href="#form" class="btn btn-accent btn-sm">Выбрать</a></div></div></div></div>
+      <div class="col-lg-4 col-md-6"><div class="tour-card"><img src="thailand.jpg" alt="Таиланд"/><div class="tour-body"><div class="d-flex justify-content-between align-items-center mb-1"><h5 class="mb-0">🇹🇭 Таиланд</h5><span class="badge-hot">ХИТ</span></div><p class="text-muted small mb-2">Пхукет, Самуи, Паттайя · Пляж и культура</p><div class="d-flex justify-content-between align-items-center"><span class="price-tag">от 78 000 ₽</span><a href="#form" class="btn btn-accent btn-sm">Выбрать</a></div></div></div></div>
+      <div class="col-lg-4 col-md-6"><div class="tour-card"><img src="seychelles.jpg" alt="Сейшелы"/><div class="tour-body"><div class="d-flex justify-content-between align-items-center mb-1"><h5 class="mb-0">🇸🇨 Сейшелы</h5><span class="badge-new">ЛЮКС</span></div><p class="text-muted small mb-2">Маэ, Праслен · Нетронутая природа</p><div class="d-flex justify-content-between align-items-center"><span class="price-tag">от 220 000 ₽</span><a href="#form" class="btn btn-accent btn-sm">Выбрать</a></div></div></div></div>
+      <div class="col-lg-4 col-md-6"><div class="tour-card"><img src="mauritius.jpg" alt="Маврикий"/><div class="tour-body"><div class="d-flex justify-content-between align-items-center mb-1"><h5 class="mb-0">🇲🇺 Маврикий</h5><span class="badge-new">ЛЮКС</span></div><p class="text-muted small mb-2">Лагуны, коралловые рифы · 5★ резорты</p><div class="d-flex justify-content-between align-items-center"><span class="price-tag">от 190 000 ₽</span><a href="#form" class="btn btn-accent btn-sm">Выбрать</a></div></div></div></div>
+      <div class="col-lg-4 col-md-6"><div class="tour-card"><img src="vietnam.jpg" alt="Вьетнам"/><div class="tour-body"><div class="d-flex justify-content-between align-items-center mb-1"><h5 class="mb-0">🇻🇳 Вьетнам</h5><span class="badge-hot">ТРЕНД</span></div><p class="text-muted small mb-2">Фукуок, Нячанг, Дананг · Природа и пляжи</p><div class="d-flex justify-content-between align-items-center"><span class="price-tag">от 85 000 ₽</span><a href="#form" class="btn btn-accent btn-sm">Выбрать</a></div></div></div></div>
+      <div class="col-lg-4 col-md-6"><div class="tour-card"><img src="srilanka.jpg" alt="Шри-Ланка"/><div class="tour-body"><div class="d-flex justify-content-between align-items-center mb-1"><h5 class="mb-0">🇱🇰 Шри-Ланка</h5><span class="badge-new">ОТКРЫТИЕ</span></div><p class="text-muted small mb-2">Коломбо, Бентота, Унаватуна · Буддийские храмы</p><div class="d-flex justify-content-between align-items-center"><span class="price-tag">от 88 000 ₽</span><a href="#form" class="btn btn-accent btn-sm">Выбрать</a></div></div></div></div>
+    </div>
+  </div>
+</section>
+<!-- ФОРМА НА ТУР -->
+<section id="form" class="form-section text-white">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <h2 class="fw-bold text-white mb-2" style="font-size:2.2rem;">Подберём ваш идеальный тур</h2>
+        <p class="mb-4 opacity-75 fs-5">Заполните форму — Виктория Ряховская свяжется с вами в течение 15 минут</p>
+        <form id="tourForm" class="row g-3 text-start" onsubmit="sendTourForm(event)">
+          <div class="col-sm-6"><label class="text-white-50 small mb-1">Ваше имя *</label><input type="text" name="name" class="form-control" placeholder="Имя" required/></div>
+          <div class="col-sm-6"><label class="text-white-50 small mb-1">Телефон *</label><input type="tel" name="phone" class="form-control" placeholder="+7 (___) ___-__-__" required/></div>
+          <div class="col-sm-6"><label class="text-white-50 small mb-1">Направление</label>
+            <select name="direction" class="form-select">
+              <option value="">Выберите страну</option>
+              <option>Турция</option><option>Египет</option><option>Мальдивы</option>
+              <option>ОАЭ</option><option>Таиланд</option><option>Сейшелы</option>
+              <option>Маврикий</option><option>Вьетнам</option><option>Шри-Ланка</option><option>Другое</option>
+            </select></div>
+          <div class="col-sm-6"><label class="text-white-50 small mb-1">Бюджет на человека</label>
+            <select name="budget" class="form-select">
+              <option value="">Выберите бюджет</option>
+              <option>до 50 000 ₽</option><option>50 000 – 100 000 ₽</option>
+              <option>100 000 – 200 000 ₽</option><option>от 200 000 ₽</option>
+            </select></div>
+          <div class="col-sm-6"><label class="text-white-50 small mb-1">Количество туристов</label>
+            <select name="tourists" class="form-select">
+              <option value="">Выберите</option>
+              <option>1 человек</option><option>2 человека</option>
+              <option>3–4 человека</option><option>5+ человек</option>
+            </select></div>
+          <div class="col-sm-6"><label class="text-muted small mb-1">Примерные даты</label><input type="text" name="dates" class="form-control" placeholder="Месяц или даты"/></div>
+          <!-- СОГЛАСИЕ НА ПД -->
+          <div class="col-12">
+            <div class="d-flex align-items-start gap-3" style="background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px;">
+              <input type="checkbox" id="pdConsent" required
+                style="width:20px;height:20px;min-width:20px;margin-top:2px;accent-color:var(--accent);cursor:pointer;"/>
+              <label for="pdConsent" class="small" style="color:rgba(255,255,255,.85);cursor:pointer;line-height:1.6;">
+                Я даю согласие на обработку моих персональных данных в соответствии с
+                <a href="#" onclick="event.preventDefault();new bootstrap.Modal(document.getElementById('pdModal')).show();"
+                  style="color:var(--accent);font-weight:600;text-decoration:underline;">
+                  Политикой конфиденциальности
+                </a>.
+                Ознакомлен(а) с условиями обработки персональных данных Vikki Travel.
+              </label>
+            </div>
+          </div>
+          <div class="col-12 mt-1">
+            <button type="submit" class="btn btn-accent w-100 py-3 fs-5">✈️ Отправить заявку Виктории Ряховской</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ОБУЧЕНИЕ — HOOK -->
+<section id="training" style="background:linear-gradient(135deg,#f4f8fe,#e8f0ff);padding:70px 0;">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <p class="section-label">Хочешь зарабатывать на путешествиях?</p>
+        <h2 class="section-title">Пройди обучение<br/>турагентов</h2>
+        <div class="divider" style="margin-left:0;"></div>
+        <p class="text-muted fs-5 mb-3">Виктория передаёт свою рабочую систему — не теорию из учебников, а реальный опыт. Научишься находить клиентов, подбирать туры и зарабатывать из любой точки мира.</p>
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <div class="d-flex align-items-center gap-2"><span style="color:var(--accent);">✔</span><span>Онлайн, 2 месяца</span></div>
+          <div class="d-flex align-items-center gap-2"><span style="color:var(--accent);">✔</span><span>8 практических модулей</span></div>
+          <div class="d-flex align-items-center gap-2"><span style="color:var(--accent);">✔</span><span>Первая продажа — уже в процессе</span></div>
+          <div class="d-flex align-items-center gap-2"><span style="color:var(--accent);">✔</span><span>Личная поддержка Виктории</span></div>
+        </div>
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <a href="training.html" class="btn btn-accent fs-6">Узнать подробнее →</a>
+          <div><span style="font-size:2rem;font-weight:900;color:var(--primary);">9 999 ₽</span><span class="text-muted ms-2 fs-6">/ курс</span></div>
+        </div>
+        <p class="text-muted small mt-3">⚡ Места ограничены</p>
+      </div>
+      <div class="col-lg-5">
+        <div style="background:linear-gradient(135deg,var(--dark),#0a2a5e);border-radius:24px;padding:2.2rem;color:#fff;text-align:center;">
+          <div style="font-size:3rem;margin-bottom:.6rem;">🎓</div>
+          <h4 class="text-white fw-bold mb-1">Курс «Турагент<br/>от Виктории Ряховской»</h4>
+          <p style="color:rgba(255,255,255,.55);font-size:.88rem;margin-bottom:1.4rem;">8 модулей · Онлайн · Старт в любое время</p>
+          <div class="d-flex flex-column gap-2 text-start mb-4">
+            <div style="color:rgba(255,255,255,.8);font-size:.85rem;">✔ Система продаж с нуля</div>
+            <div style="color:rgba(255,255,255,.8);font-size:.85rem;">✔ Клиенты без рекламного бюджета</div>
+            <div style="color:rgba(255,255,255,.8);font-size:.85rem;">✔ Работа с туроператорами</div>
+            <div style="color:rgba(255,255,255,.8);font-size:.85rem;">✔ Сертификат + чат выпускников</div>
+          </div>
+          <a href="training.html" class="btn btn-accent w-100 py-2">Смотреть программу →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ОТЗЫВЫ МОДУЛЬ 2: БЕГУЩАЯ ЛЕНТА -->
+<section class="reviews-scroll-section">
+  <div class="container mb-4 text-center">
+    <p class="section-label">Ещё больше историй</p>
+    <h2 class="section-title">5 000 туристов не могут ошибаться</h2>
+  </div>
+  <div class="reviews-track-wrap pb-3">
+    <div class="reviews-track" id="reviewsTrack"><!-- JS --></div>
+  </div>
+</section>
+<!-- КОНТАКТЫ -->
+<section id="contact" style="background:#f4f8fe;">
+  <div class="container">
+    <div class="row g-5 align-items-center justify-content-center">
+      <div class="col-lg-6">
+        <p class="section-label">Связаться с Викторией Ряховской</p>
+        <h2 class="section-title">Контакты</h2>
+        <div class="divider" style="margin-left:0;"></div>
+        <p class="mb-3 fs-5"><i class="fa fa-phone" style="color:var(--primary);width:28px;"></i><a href="tel:+79658010940" class="text-dark fw-semibold text-decoration-none">+7 965 801-09-40</a></p>
+        <p class="mb-3 fs-5"><i class="fab fa-whatsapp" style="color:#25d366;width:28px;"></i><a href="https://wa.me/78657010940" target="_blank" class="text-dark text-decoration-none">WhatsApp +7 865 701-09-40</a></p>
+        <p class="mb-3 fs-5"><i class="fab fa-telegram" style="color:var(--primary);width:28px;"></i><a href="https://t.me/vikki_travel_Bot" target="_blank" class="text-dark text-decoration-none">Telegram-бот @vikki_travel_Bot</a></p>
+        <p class="mb-3 fs-5"><i class="fa fa-clock" style="color:var(--primary);width:28px;"></i><span class="text-muted">Пн–Вс: 9:00–22:00</span></p>
+      </div>
+      <div class="col-lg-5 text-center">
+        <img src="contacts.jpg" alt="Виктория Ряховская — Vikki Travel" class="rounded-4 shadow-lg" style="max-width:340px;width:100%;object-fit:cover;"/>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div style="font-size:1.8rem;font-weight:900;margin-bottom:12px;">Vikki<span style="color:var(--accent);">Travel</span></div>
+        <p class="small">Персональный подбор туров от Виктории Ряховской — эксперта, лично объездившей 30 стран.</p>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white mb-3">Направления</h6>
+        <div class="row">
+          <div class="col-6 d-flex flex-column gap-1 small"><a href="#">Турция</a><a href="#">Египет</a><a href="#">Мальдивы</a><a href="#">ОАЭ</a><a href="#">Таиланд</a></div>
+          <div class="col-6 d-flex flex-column gap-1 small"><a href="#">Сейшелы</a><a href="#">Маврикий</a><a href="#">Вьетнам</a><a href="#">Шри-Ланка</a></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white mb-3">Связаться</h6>
+        <div class="d-flex gap-2 mb-3">
+          <a href="https://wa.me/78657010940" target="_blank" class="social-btn text-white"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://t.me/vikki_travel_Bot" target="_blank" class="social-btn text-white"><i class="fab fa-telegram"></i></a>
+          <a href="tel:+79658010940" class="social-btn text-white"><i class="fa fa-phone"></i></a>
+        </div>
+        <p class="small">+7 965 801-09-40<br/>Пн–Вс: 9:00–22:00</p>
+      </div>
+    </div>
+    <hr style="border-color:rgba(255,255,255,.1);"/>
+    <p class="text-center small mb-0 opacity-40">© 2025 Vikki Travel. Все права защищены.</p>
+  </div>
+</footer>
+<div class="wa-btn"><a href="https://wa.me/78657010940" target="_blank" title="WhatsApp Виктории Ряховской"><i class="fab fa-whatsapp"></i></a></div>
+<div id="toast">✅ Заявка отправлена!</div>
+<!-- МОДАЛЬНОЕ ОКНО — ПРОСМОТР СКРИНШОТА ОТЗЫВА -->
+<div class="modal fade" id="imgPreviewModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="background:transparent;border:none;">
+      <div class="modal-body p-0 text-center">
+        <img id="imgPreviewSrc" src="" alt="Отзыв" style="max-width:100%;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.5);"/>
+        <button type="button" class="btn btn-light mt-3" data-bs-dismiss="modal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- МОДАЛЬНОЕ ОКНО — СОГЛАСИЕ НА ОБРАБОТКУ ПД -->
+<div class="modal fade" id="pdModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg">
+    <div class="modal-content" style="border-radius:20px;overflow:hidden;">
+      <div class="modal-header" style="background:var(--dark);border:none;">
+        <h5 class="modal-title text-white fw-bold">
+          <i class="fa fa-shield-alt me-2" style="color:var(--accent);"></i>
+          Согласие на обработку персональных данных
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4" style="font-size:.92rem;line-height:1.7;color:#333;">
+        <p><strong>Настоящим</strong> я, субъект персональных данных, в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных», даю своё согласие индивидуальному предпринимателю <strong>Ряховской Виктории</strong> (далее — Оператор) на обработку моих персональных данных на следующих условиях:</p>
+        <h6 class="fw-bold mt-3">1. Перечень персональных данных</h6>
+        <p>Фамилия, имя, отчество; номер телефона; адрес электронной почты (при наличии); иные сведения, добровольно предоставленные мной в форме заявки.</p>
+        <h6 class="fw-bold mt-3">2. Цели обработки</h6>
+        <ul>
+          <li>Обработка заявок на подбор туристических услуг;</li>
+          <li>Обратная связь и консультирование по услугам Vikki Travel;</li>
+          <li>Информирование об актуальных предложениях и акциях;</li>
+          <li>Запись на курс обучения турагентов;</li>
+          <li>Исполнение договорных обязательств.</li>
+        </ul>
+        <h6 class="fw-bold mt-3">3. Способы обработки</h6>
+        <p>Сбор, запись, систематизация, накопление, хранение, уточнение, использование, передача (в том числе через мессенджеры Telegram и WhatsApp для связи с субъектом ПД), обезличивание, блокирование, удаление, уничтожение персональных данных.</p>
+        <h6 class="fw-bold mt-3">4. Срок действия согласия</h6>
+        <p>Согласие действует с момента его предоставления и до момента его отзыва субъектом персональных данных. Отзыв осуществляется путём направления письменного заявления Оператору по контактным данным, указанным на сайте.</p>
+        <h6 class="fw-bold mt-3">5. Передача третьим лицам</h6>
+        <p>Персональные данные не передаются третьим лицам, за исключением случаев, предусмотренных действующим законодательством Российской Федерации.</p>
+        <h6 class="fw-bold mt-3">6. Права субъекта</h6>
+        <p>Субъект персональных данных вправе в любое время отозвать согласие, направив заявление по контактным данным Оператора. После отзыва Оператор прекращает обработку и уничтожает данные в срок не позднее 30 дней.</p>
+        <h6 class="fw-bold mt-3">7. Контакты Оператора</h6>
+        <p>Телефон: +7 965 801-09-40 · Telegram: @vikki_travel_Bot</p>
+        <div class="alert alert-light border mt-3 mb-0" style="border-radius:12px;">
+          <i class="fa fa-info-circle me-2" style="color:var(--primary);"></i>
+          Устанавливая галочку и нажимая «Отправить заявку», вы подтверждаете согласие на обработку персональных данных.
+        </div>
+      </div>
+      <div class="modal-footer border-0 pb-4 px-4">
+        <button type="button" class="btn btn-accent px-4" data-bs-dismiss="modal"
+          onclick="document.getElementById('pdConsent').checked=true;">
+          ✅ Согласен(на), закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const TG_BOT_TOKEN = "8145033398:AAHDxqsck-fLCWvYlTvbWPZj4JTE2zTxyGI";
+const TG_CHAT_ID   = "926498950";
+const SHEET_URL    = "https://script.googleusercontent.com/macros/echo?user_content_key=AY5xjrTTJcFlOGZEGe8UDfsGc4i9liyPxjoS2VCL7skaCU50BSlbOiQ8Ip55xqys3tGMw8xe1QxlY5aTs9cW2ds39y7JIEbA4-mPO5dXblP0IpvXws3t6zlTafLiZ4skDIhqaXAGPH6DWnKUcPN2IL61DRoJxJo_6YZjonjS3dOIz9HMgMKQLRcQx5Fn3UicAJJ6fhrBuGfjnZpktSHEbJH-SrBI6XPGJ2IafxjKbHt0bmDqBCZzx5hqIegku9sCpV02jnS5CmtdX1-gI6QCE7WdBmaOmEQxppbABQ8h-1AB&lib=M6HW5PCLLTQ487_9VeUevYMtuXWQYznP-";
+// ── Утилиты ──
+function showToast(msg){
+  const t=document.getElementById("toast");
+  if(!t)return;
+  t.innerHTML=msg; t.style.display="block";
+  setTimeout(()=>t.style.display="none",5000);
+}
+async function sendTelegram(text){
+  try{
+    await fetch("https://api.telegram.org/bot"+TG_BOT_TOKEN+"/sendMessage",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({chat_id:TG_CHAT_ID,text:text,parse_mode:"Markdown"})
+    });
+  }catch(e){console.warn("TG:",e);}
+}
+async function sendSheets(row){
+  if(!SHEET_URL||SHEET_URL.includes("ВСТАВЬ")) return;
+  try{
+    await fetch(SHEET_URL,{
+      method:"POST",mode:"no-cors",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(row)
+    });
+    console.log("📊 Sheets OK");
+  }catch(e){console.warn("Sheets:",e);}
+}
+// ── Форма тура ──
+async function sendTourForm(e){
+  e.preventDefault();
+  const form=document.getElementById("tourForm");
+  const btn=form.querySelector("button[type=submit]");
+  const orig=btn.innerHTML;
+  btn.disabled=true; btn.innerHTML="⏳ Отправляем...";
+  const d=Object.fromEntries(new FormData(form).entries());
+  const now=new Date().toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  const msg=[
+    "✈️ *НОВАЯ ЗАЯВКА НА ТУР*",
+    "━━━━━━━━━━━━━━━━━━━━━━━",
+    "👤 Имя: "+(d.name||"—"),
+    "📞 Телефон: "+(d.phone||"—"),
+    "🌍 Направление: "+(d.direction||"—"),
+    "💰 Бюджет: "+(d.budget||"—"),
+    "👥 Туристов: "+(d.tourists||"—"),
+    "📅 Даты: "+(d.dates||"—"),
+    "✅ Согласие на ПД: получено",
+    "━━━━━━━━━━━━━━━━━━━━━━━",
+    "🕐 "+now
+  ].join("\n");
+  try{
+    await sendTelegram(msg);
+    await sendSheets({type:"tours",name:d.name,phone:d.phone,direction:d.direction,budget:d.budget,tourists:d.tourists,dates:d.dates});
+    form.reset();
+    btn.innerHTML="✅ Заявка отправлена!"; btn.style.background="#27ae60";
+    showToast("✅ Заявка принята! Виктория Ряховская свяжется с вами в течение 15 минут.");
+    setTimeout(()=>{btn.disabled=false;btn.innerHTML=orig;btn.style.background="";},4000);
+  }catch(err){
+    btn.disabled=false; btn.innerHTML=orig;
+    showToast("⚠️ Ошибка. Напишите нам в Telegram напрямую.");
+  }
+}
+// ====== ОТЗЫВЫ ======
+const DEST_PHOTOS = {
+  "Мальдивы":  "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80",
+  "Турция":    "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=500&q=80",
+  "Сейшелы":   "https://images.unsplash.com/photo-1570789210967-2cac24afeb00?w=500&q=80",
+  "ОАЭ":       "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&q=80",
+  "Таиланд":   "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=500&q=80",
+  "Египет":    "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?w=500&q=80",
+  "Маврикий":  "https://images.unsplash.com/photo-1586861203927-800a5acdcc4d?w=500&q=80",
+  "Вьетнам":   "https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=500&q=80",
+  "Шри-Ланка": "https://images.unsplash.com/photo-1539627831859-a911cf04d3cd?w=500&q=80",
+  "Куба":      "https://images.unsplash.com/photo-1500759285222-a95626b934cb?w=500&q=80"
+};
+const _DEF = "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80";
+const _CLR = ["#1464dc","#0078a0","#f0648c","#8e44ad","#27ae60","#e67e22"];
+function _photo(r){return (r.image&&r.image.trim())?r.image:(DEST_PHOTOS[r.destination]||_DEF);}
+function _stars(n){return "★".repeat(Math.min(n||5,5));}
+let _fadeArr=[],_fadeIdx=0,_fadeTimer=null;
+function buildFadeCards(arr){
+  const wrap=document.getElementById("fadereviewsWrap");
+  const dotsEl=document.getElementById("fadeDots");
+  const ctr=document.getElementById("fadeCounter");
+  if(!wrap){console.error("fadereviewsWrap не найден!");return;}
+  wrap.innerHTML=""; if(dotsEl)dotsEl.innerHTML="";
+  arr.forEach((r,i)=>{
+    const color=_CLR[i%_CLR.length];
+    const d=document.createElement("div");
+    d.className="fade-card"+(i===0?" active":"");
+    d.innerHTML=`<div class="fade-card-inner">
+      <img src="${_photo(r)}" class="fade-av" alt="${r.destination}"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="fade-av-ph" style="background:${color};">${r.name[0]}</div>
+      <div style="flex:1;min-width:0;">
+        <div class="fade-stars">${_stars(r.stars)}</div>
+        <p class="fade-text">${r.text}</p>
+        <div class="fade-name">${r.name}</div>
+        <div class="fade-meta">📍 ${r.destination}&nbsp;·&nbsp;📅 ${r.date}</div>
+      </div></div>`;
+    wrap.appendChild(d);
+    if(dotsEl){const dot=document.createElement("button");dot.className="fade-dot"+(i===0?" active":"");dot.onclick=()=>goFade(i);dotsEl.appendChild(dot);}
+  });
+  _fadeArr=arr;_fadeIdx=0;
+  if(ctr)ctr.textContent="1 / "+arr.length;
+  clearInterval(_fadeTimer);_fadeTimer=setInterval(()=>goFade((_fadeIdx+1)%_fadeArr.length),4500);
+}
+function goFade(idx){
+  const cards=document.querySelectorAll(".fade-card");
+  const dots=document.querySelectorAll(".fade-dot");
+  const ctr=document.getElementById("fadeCounter");
+  if(!cards.length)return;
+  cards[_fadeIdx].classList.remove("active"); cards[_fadeIdx].classList.add("prev");
+  const prev=_fadeIdx;
+  setTimeout(()=>{if(cards[prev])cards[prev].classList.remove("prev");},900);
+  _fadeIdx=(idx+_fadeArr.length)%_fadeArr.length;
+  cards[_fadeIdx].classList.add("active");
+  dots.forEach((d,i)=>d.classList.toggle("active",i===_fadeIdx));
+  if(ctr)ctr.textContent=(_fadeIdx+1)+" / "+_fadeArr.length;
+  clearInterval(_fadeTimer);_fadeTimer=setInterval(()=>goFade(_fadeIdx+1),4500);
+}
+function buildScrollTrack(arr){
+  const track=document.getElementById("reviewsTrack");
+  if(!track){console.error("reviewsTrack не найден!");return;}
+  const all=[...arr,...arr];
+  track.innerHTML=all.map((r,i)=>{
+    const color=_CLR[i%_CLR.length];
+    return `<div class="review-card">
+      <img src="${_photo(r)}" class="rc-thumb" alt="${r.destination}" onerror="this.style.display='none'"/>
+      <div class="rc-stars">${_stars(r.stars)}</div>
+      <p class="rc-text">"${r.text}"</p>
+      <div class="rc-row">
+        <div class="rc-av" style="background:${color};">${r.name[0]}</div>
+        <div><div class="rc-name">${r.name}</div><div class="rc-meta">${r.destination} · ${r.date}</div></div>
+      </div></div>`;
+  }).join("");
+}
+const FALLBACK_REVIEWS=[
+  {"name":"Елена М.","date":"Декабрь 2024","destination":"Мальдивы","stars":5,"text":"Виктория посоветовала отель, который мы никогда бы не нашли сами. Всё было идеально!","image":"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80"},
+  {"name":"Алексей В.","date":"Август 2024","destination":"Турция","stars":5,"text":"Нашли тур на 18 000 ₽ дешевле, чем у других агентов. Отель оказался ещё лучше!","image":"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&q=80"},
+  {"name":"Марина К.","date":"Март 2025","destination":"Сейшелы","stars":5,"text":"Виктория отговорила меня от отеля, который я выбрала сама, и предложила лучше. Права на 100%!","image":"https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=80"},
+  {"name":"Ирина Д.","date":"Январь 2025","destination":"ОАЭ","stars":5,"text":"Дубай превзошёл все ожидания! Виктория подобрала отель с видом на Бурдж-Халифа.","image":"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80"},
+  {"name":"Сергей Н.","date":"Февраль 2025","destination":"Таиланд","stars":5,"text":"Пхукет — это сказка! Всё организовано до мелочей. Полечу только через Викторию!","image":"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80"},
+  {"name":"Анна П.","date":"Ноябрь 2024","destination":"Египет","stars":5,"text":"Первый раз в Шарм-эль-Шейхе — и сразу влюбилась! Коралловые рифы — фантастика!","image":"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80"},
+  {"name":"Ольга С.","date":"Октябрь 2023","destination":"Мальдивы","stars":5,"text":"Второй раз на Мальдивах через Викторию! Переселили в виллу над водой бесплатно. Магия!","image":"https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=200&q=80"},
+  {"name":"Дмитрий К.","date":"Июнь 2022","destination":"Маврикий","stars":5,"text":"Маврикий — рай на земле! Виктория нашла нам номер с видом на океан по цене стандартного.","image":"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&q=80"},
+  {"name":"Татьяна Л.","date":"Май 2024","destination":"Маврикий","stars":5,"text":"С детьми на Маврикий — идеально! Аквапарк в отеле, аниматоры, Виктория всё проверила.","image":"https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=200&q=80"},
+  {"name":"Виктор Б.","date":"Сентябрь 2021","destination":"Тунис","stars":5,"text":"Тунис за 35к на двоих! Виктория нашла Ultra All Inclusive с прямым доступом к морю.","image":"https://images.unsplash.com/photo-1570789210967-2cac24afeb00?w=200&q=80"},
+  {"name":"Наталья Р.","date":"Апрель 2023","destination":"Тунис","stars":5,"text":"Сахара на квадроциклах + спа в отеле. Тунис превзошёл ожидания благодаря Виктории!","image":"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=200&q=80"},
+  {"name":"Михаил Г.","date":"Февраль 2024","destination":"Сейшелы","stars":5,"text":"Сейшелы — это другой уровень. Виктория подобрала виллу с бассейном прямо на пляже.","image":"https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=200&q=80"},
+  {"name":"Екатерина Ф.","date":"Июль 2025","destination":"Мальдивы","stars":5,"text":"Третий раз на Мальдивах! Виктория всегда угадывает с отелем. Рекомендую всем!","image":"https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?w=200&q=80"},
+  {"name":"Андрей Т.","date":"Ноябрь 2022","destination":"Маврикий","stars":5,"text":"Подводное плавание + дельфинарий. Маврикий запомнится на всю жизнь! Спасибо Виктории.","image":"https://images.unsplash.com/photo-1586861203927-800a5acdcc4d?w=200&q=80"}
+];async function loadReviews(){
+
+// Резервные отзывы с реальными фото
+const FALLBACK_REVIEWS = [
+  {"name":"Елена М.","date":"Декабрь 2024","destination":"Мальдивы","stars":5,"text":"Виктория посоветовала отель, который мы никогда бы не нашли сами. Всё было идеально!","image":"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80"},
+  {"name":"Алексей В.","date":"Август 2024","destination":"Турция","stars":5,"text":"Нашли тур на 18 000 ₽ дешевле, чем у других агентов. Отель оказался ещё лучше!","image":"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&q=80"},
+  {"name":"Марина К.","date":"Март 2025","destination":"Сейшелы","stars":5,"text":"Виктория отговорила меня от отеля, который я выбрала сама, и предложила лучше. Права на 100%!","image":"https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=80"},
+  {"name":"Ирина Д.","date":"Январь 2025","destination":"ОАЭ","stars":5,"text":"Дубай превзошёл все ожидания! Виктория подобрала отель с видом на Бурдж-Халифа.","image":"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80"},
+  {"name":"Сергей Н.","date":"Февраль 2025","destination":"Таиланд","stars":5,"text":"Пхукет — это сказка! Всё организовано до мелочей. Полечу только через Викторию!","image":"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80"},
+  {"name":"Анна П.","date":"Ноябрь 2024","destination":"Египет","stars":5,"text":"Первый раз в Шарм-эль-Шейхе — и сразу влюбилась! Коралловые рифы — фантастика!","image":"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80"}
+];
+  let reviews=[];
+  try{
+    const r=await fetch("reviews.json?v="+Date.now());
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    reviews=await r.json();
+    if(!Array.isArray(reviews)||!reviews.length)throw new Error("empty");
+  }catch(e){reviews=FALLBACK_REVIEWS;}
+  reviews.sort(()=>Math.random()-.5);
+  buildFadeCards(reviews.slice(0,4));
+  buildScrollTrack(reviews);
+}
+// ── Exit Intent ──
+let _exitShown=false;
+document.addEventListener("mouseleave",e=>{
+  if(e.clientY<20&&!_exitShown&&!sessionStorage.getItem("exitSeen")){
+    _exitShown=true;document.getElementById("exitPopup")?.classList.add("show");sessionStorage.setItem("exitSeen","1");
+  }
+});
+setTimeout(()=>{if(!_exitShown&&!sessionStorage.getItem("exitSeen")){_exitShown=true;document.getElementById("exitPopup")?.classList.add("show");sessionStorage.setItem("exitSeen","1");}},40000);
+function closeExit(){document.getElementById("exitPopup")?.classList.remove("show");}
+async function sendExitForm(e){
+  e.preventDefault();
+  const phone=document.getElementById("exitPhone").value;
+  const msg="🔥 *EXIT-POPUP*\n📞 "+phone+"\n🕐 "+new Date().toLocaleString("ru-RU");
+  await sendTelegram(msg);
+  closeExit();showToast("✅ Виктория пришлёт горящие туры!");
+}
+// ── Sticky CTA ──
+let _stickyOff=false;
+window.addEventListener("scroll",()=>{if(_stickyOff)return;document.getElementById("stickyCta")?.classList.toggle("visible",scrollY>500);});
+function hideStickyForever(){_stickyOff=true;document.getElementById("stickyCta")?.classList.remove("visible");}
+document.addEventListener("DOMContentLoaded",loadReviews);
+  stickyHidden = true;
+  const bar = document.getElementById("stickyCta");
+  if(bar){ bar.classList.remove("visible"); }
+}
+</script>
+<!-- EXIT-INTENT ПОПАП -->
+<div id="exitPopup">
+  <div class="exit-overlay" onclick="closeExit()"></div>
+  <div class="exit-box">
+    <button class="exit-close" onclick="closeExit()">✕</button>
+    <span class="exit-emoji">✈️</span>
+    <h3>Уже уходите?</h3>
+    <p>Оставьте телефон — Виктория Ряховская пришлёт подборку<br/><strong>горящих туров на эту неделю</strong> лично вам</p>
+    <form onsubmit="sendExitForm(event)" class="d-flex flex-column gap-2">
+      <input type="tel" id="exitPhone" class="form-control" placeholder="+7 (___) ___-__-__" required/>
+      <button type="submit" class="btn btn-accent w-100 py-2 fs-6">🔥 Получить горящие туры</button>
+    </form>
+    <p class="text-muted small mt-2 mb-0">Без спама. Только актуальные предложения.</p>
+  </div>
+</div>
+<!-- STICKY CTA БАР -->
+<div id="stickyCta">
+  <p>✈️ <strong>Подберём тур за 15 минут</strong> — Виктория Ряховская ответит лично</p>
+  <a href="#form" class="btn btn-accent btn-sm px-4" onclick="hideStickyForever()">Подобрать тур</a>
+  <button class="sticky-close" onclick="hideStickyForever()" title="Закрыть">✕</button>
+</div>
+</body>
+</html>

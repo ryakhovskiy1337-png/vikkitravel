@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Обучение турагентов — Виктория Ряховская | Vikki Travel</title>
+  <meta name="description" content="Курс турагента от Виктории Ряховской — от нуля до первой продажи за 2 месяца. Онлайн. 9 999 ₽."/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root{--primary:#1464dc;--accent:#f0648c;--dark:#001428;--teal:#0078a0;--light:#e8f4fd;}
+    *{scroll-behavior:smooth;box-sizing:border-box;}
+    body{font-family:'Segoe UI',sans-serif;color:#1a1a2e;margin:0;}
+    /* NAV */
+    .navbar{background:rgba(0,20,40,.93)!important;backdrop-filter:blur(10px);padding:12px 0;}
+    .navbar-brand{font-size:1.7rem;font-weight:900;color:#fff!important;text-decoration:none;}
+    .navbar-brand span{color:var(--accent);}
+    .nav-link{color:rgba(255,255,255,.85)!important;font-weight:500;transition:.2s;}
+    .nav-link:hover{color:var(--accent)!important;}
+    .btn-accent{background:var(--accent);color:#fff;border:none;padding:.75rem 2rem;border-radius:50px;font-weight:700;font-size:1rem;transition:.2s;display:inline-block;text-decoration:none;}
+    .btn-accent:hover{background:#d94070;color:#fff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(240,100,140,.4);}
+    .btn-outline-w{border:2px solid #fff;color:#fff;padding:.7rem 1.8rem;border-radius:50px;font-weight:600;background:transparent;transition:.2s;text-decoration:none;display:inline-block;}
+    .btn-outline-w:hover{background:rgba(255,255,255,.12);color:#fff;}
+    /* HERO */
+    .t-hero{min-height:92vh;display:flex;align-items:center;background:linear-gradient(135deg,rgba(0,20,40,.82),rgba(20,100,220,.6)),url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1800') center/cover no-repeat;}
+    .t-hero h1{font-size:clamp(2rem,5vw,3.6rem);font-weight:900;line-height:1.15;}
+    .hero-chip{background:rgba(240,100,140,.18);border:1px solid rgba(240,100,140,.5);color:#f9a0bc;padding:.4rem 1.2rem;border-radius:50px;font-size:.85rem;font-weight:700;display:inline-block;margin-bottom:1.2rem;}
+    .stat-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:.9rem 1.4rem;text-align:center;backdrop-filter:blur(6px);}
+    .stat-pill .num{font-size:1.9rem;font-weight:900;color:var(--accent);}
+    .stat-pill .lbl{font-size:.78rem;color:rgba(255,255,255,.72);}
+    /* SECTIONS */
+    section{padding:80px 0;}
+    .section-label{color:var(--primary);font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:1px;}
+    .section-title{font-size:2rem;font-weight:900;margin-bottom:.3rem;}
+    .divider{width:56px;height:4px;background:var(--accent);border-radius:2px;margin:.5rem auto 2.2rem;}
+    /* FOR WHOM */
+    .whom-card{border-radius:20px;padding:1.6rem;height:100%;transition:.2s;}
+    .whom-card:hover{transform:translateY(-5px);}
+    .whom-icon{font-size:2.4rem;margin-bottom:.8rem;}
+    /* PROGRAM */
+    .prog-section{background:linear-gradient(135deg,#f4f8fe,#eaf0ff);}
+    .module-card{background:#fff;border-radius:20px;padding:1.8rem;box-shadow:0 4px 20px rgba(0,0,0,.07);height:100%;border-left:5px solid var(--accent);transition:.22s;}
+    .module-card:hover{transform:translateY(-5px);box-shadow:0 10px 32px rgba(20,100,220,.13);}
+    .module-num{font-size:.78rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:.4rem;}
+    .module-title{font-size:1.1rem;font-weight:800;color:var(--dark);margin-bottom:.7rem;}
+    .module-list{list-style:none;padding:0;margin:0;}
+    .module-list li{font-size:.85rem;color:#555;padding:.28rem 0;display:flex;gap:.5rem;align-items:flex-start;}
+    .module-list li::before{content:"→";color:var(--accent);font-weight:700;flex-shrink:0;}
+    /* RESULTS */
+    .result-card{background:#fff;border-radius:20px;padding:1.8rem;box-shadow:0 4px 20px rgba(0,0,0,.07);text-align:center;height:100%;}
+    .result-icon{font-size:2.6rem;margin-bottom:.7rem;}
+    /* AUTHOR */
+    .author-section{background:linear-gradient(135deg,var(--dark),#0a2a5e);}
+    .author-img{width:280px;height:280px;object-fit:cover;border-radius:50%;border:5px solid var(--accent);box-shadow:0 0 0 10px rgba(240,100,140,.15);}
+    .badge-stat{background:rgba(255,255,255,.1);border-radius:14px;padding:.8rem 1.2rem;text-align:center;}
+    .badge-stat .n{font-size:1.8rem;font-weight:900;color:var(--accent);}
+    .badge-stat .l{font-size:.8rem;color:rgba(255,255,255,.65);}
+    /* PRICING */
+    .price-card{background:#fff;border-radius:28px;padding:2.6rem 2rem;box-shadow:0 8px 40px rgba(20,100,220,.15);border-top:6px solid var(--accent);position:relative;}
+    .price-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;padding:.35rem 1.4rem;border-radius:50px;font-size:.82rem;font-weight:800;white-space:nowrap;}
+    .price-num{font-size:3.4rem;font-weight:900;color:var(--primary);line-height:1;}
+    .check-item{display:flex;align-items:flex-start;gap:.7rem;margin-bottom:.7rem;}
+    .check-icon{color:var(--accent);font-size:1.1rem;flex-shrink:0;margin-top:1px;}
+    /* FAQ */
+    .faq-item{border:none;border-bottom:1px solid #e8eef8;border-radius:0!important;}
+    .faq-item .accordion-button{font-weight:600;font-size:.97rem;background:transparent;color:var(--dark);box-shadow:none!important;padding:1.1rem 0;}
+    .faq-item .accordion-button:not(.collapsed){color:var(--accent);}
+    .faq-item .accordion-body{font-size:.9rem;color:#555;line-height:1.7;padding:.5rem 0 1.2rem;}
+    /* FORM */
+    .enroll-section{background:linear-gradient(135deg,var(--dark),#0a2a5e);}
+    .enroll-section .form-control{border-radius:12px;padding:.8rem 1.1rem;border:2px solid transparent;transition:.2s;}
+    .enroll-section .form-control:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,100,140,.2);}
+    /* STICKY */
+    #stickyCta{position:fixed;bottom:0;left:0;right:0;z-index:9998;background:linear-gradient(90deg,#001428,#0a2a5e);padding:11px 24px;display:flex;align-items:center;justify-content:center;gap:16px;transform:translateY(100%);transition:transform .4s ease;box-shadow:0 -4px 24px rgba(0,0,0,.3);}
+    #stickyCta.visible{transform:translateY(0);}
+    #stickyCta p{margin:0;color:rgba(255,255,255,.85);font-size:.92rem;}
+    #stickyCta p strong{color:#fff;}
+    .sticky-close{background:none;border:none;color:rgba(255,255,255,.3);font-size:1.3rem;cursor:pointer;margin-left:4px;transition:.2s;flex-shrink:0;}
+    .sticky-close:hover{color:#fff;}
+    @media(max-width:600px){#stickyCta{flex-wrap:wrap;gap:7px;padding:9px 12px;}#stickyCta p{font-size:.8rem;width:100%;text-align:center;}}
+    /* WA */
+    .wa-btn{position:fixed;bottom:28px;right:28px;z-index:9999;}
+    .wa-btn a{width:58px;height:58px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:#fff;box-shadow:0 6px 20px rgba(37,211,102,.5);transition:.2s;text-decoration:none;}
+    .wa-btn a:hover{transform:scale(1.1);}
+    #toast{position:fixed;bottom:110px;right:28px;z-index:9999;background:#155a15;color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;display:none;box-shadow:0 6px 24px rgba(0,0,0,.2);max-width:320px;}
+    footer{background:var(--dark);color:rgba(255,255,255,.65);padding:50px 0 24px;}
+    footer a{color:rgba(255,255,255,.5);text-decoration:none;transition:.2s;}
+    footer a:hover{color:var(--accent);}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Vikki<span>Travel</span></a>
+    <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <i class="fa fa-bars"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-1 align-items-center">
+        <li><a class="nav-link px-3" href="#program">Программа</a></li>
+        <li><a class="nav-link px-3" href="#results">Результаты</a></li>
+        <li><a class="nav-link px-3" href="#author">Об авторе</a></li>
+        <li><a class="nav-link px-3" href="#price">Стоимость</a></li>
+        <li><a class="nav-link px-3" href="#faq">FAQ</a></li>
+        <li class="ms-2"><a href="#enroll" class="btn btn-accent btn-sm px-4">Записаться</a></li>
+        <li class="ms-1"><a href="index.html" class="btn btn-outline-w btn-sm px-3">← Туры</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="t-hero text-white" id="home">
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-lg-9">
+        <h1 class="text-white mb-3">Стань турагентом,<br/>которому доверяют —<br/><span style="color:var(--accent)">и зарабатывай<br/>на путешествиях</span></h1>
+        <p class="fs-5 mb-4" style="color:rgba(255,255,255,.85);max-width:640px;">Курс от Виктории Ряховской — практика без воды. За 2 месяца ты выстроишь систему продаж, получишь первых клиентов и сделаешь первую продажу. Без офиса, без склада, без вложений в рекламу.</p>
+        <div class="d-flex flex-wrap gap-3 mb-5">
+          <a href="#enroll" class="btn btn-accent fs-6">Записаться на курс →</a>
+          <a href="#program" class="btn btn-outline-w fs-6">Посмотреть программу</a>
+        </div>
+                  <div class="col-4"><div class="stat-pill"><div class="num">2 мес</div><div class="lbl">до первой продажи</div></div></div>
+          <div class="col-4"><div class="stat-pill"><div class="num">97%</div><div class="lbl">завершают и продают</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ДЛЯ КОГО -->
+<section style="background:#fff;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-label">Кому подходит курс</p>
+      <h2 class="section-title">Ты попал(а) по адресу, если…</h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="whom-card" style="background:#f0f7ff;">
+          <div class="whom-icon">🌱</div>
+          <h5 class="fw-bold mb-2">Начинаешь с нуля</h5>
+          <p class="text-muted small mb-0">Никогда не работал(а) в туризме, но хочешь зарабатывать на том, что любишь. Объясню всё — от А до Я, без зауми и терминов.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="whom-card" style="background:#fff0f5;">
+          <div class="whom-icon">💼</div>
+          <h5 class="fw-bold mb-2">Ищешь дополнительный доход</h5>
+          <p class="text-muted small mb-0">Хочешь совмещать с основной работой. Курс проходится в удобное время — никаких обязательных прямых эфиров в 10 утра.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="whom-card" style="background:#f0fff5;">
+          <div class="whom-icon">🚀</div>
+          <h5 class="fw-bold mb-2">Хочешь уйти в свободное плавание</h5>
+          <p class="text-muted small mb-0">Устал(а) от офиса и хочешь своё дело. Туризм — одна из немногих сфер, где можно начать без стартового капитала.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="whom-card" style="background:#fffbf0;">
+          <div class="whom-icon">✈️</div>
+          <h5 class="fw-bold mb-2">Много путешествуешь</h5>
+          <p class="text-muted small mb-0">Уже знаешь курорты, умеешь советовать друзьям — но делаешь это бесплатно. Пора монетизировать свою экспертизу.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="whom-card" style="background:#f5f0ff;">
+          <div class="whom-icon">🏡</div>
+          <h5 class="fw-bold mb-2">Мама в декрете</h5>
+          <p class="text-muted small mb-0">Хочешь зарабатывать из дома, пока ребёнок спит. Туризм идеально подходит — всё онлайн, гибкий график, хороший доход.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="whom-card" style="background:#f0faff;">
+          <div class="whom-icon">📈</div>
+          <h5 class="fw-bold mb-2">Уже работаешь в туризме</h5>
+          <p class="text-muted small mb-0">Продаёшь, но хочешь больше. Дам конкретные инструменты: как поднять средний чек, выстроить поток заявок и перестать работать за копейки.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПРОГРАММА -->
+<section id="program" class="prog-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-label">8 модулей · 2 месяца</p>
+      <h2 class="section-title">Программа курса</h2>
+      <div class="divider mx-auto"></div>
+      <p class="text-muted fs-5" style="max-width:660px;margin:0 auto;">Каждый модуль — это конкретный инструмент, который сразу применяешь. Не теория ради теории.</p>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-3">
+        <div class="module-card">
+          <div class="module-num">Модуль 1 · Неделя 1</div>
+          <div class="module-title">🗺️ Как устроен рынок туризма</div>
+          <ul class="module-list">
+            <li>Кто есть кто: туроператор, агент, агрегатор</li>
+            <li>Как формируется цена тура — и где твоя комиссия</li>
+            <li>Топ-10 туроператоров: с кем работать и почему</li>
+            <li>Регистрация в системах бронирования</li>
+            <li>Юридические основы: договор, ответственность</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="module-card">
+          <div class="module-num">Модуль 2 · Неделя 2</div>
+          <div class="module-title">🏨 Экспертиза по отелям</div>
+          <ul class="module-list">
+            <li>На что смотреть за пределами звёзд</li>
+            <li>Как читать реальные отзывы (не маркетинг)</li>
+            <li>Типы питания: что скрывается за All Inclusive</li>
+            <li>Пляж, инфраструктура, сезонность — разбор</li>
+            <li>Как объяснить разницу клиенту и продать дороже</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="module-card">
+          <div class="module-num">Модуль 3 · Неделя 3</div>
+          <div class="module-title">🎯 Первые клиенты без бюджета</div>
+          <ul class="module-list">
+            <li>Где взять первых 10 клиентов уже на этой неделе</li>
+            <li>Сарафанное радио: как его запустить намеренно</li>
+            <li>Скрипт первого звонка — что говорить и как</li>
+            <li>Работа с возражениями «дорого», «сами найдём»</li>
+            <li>Как правильно брать предоплату — без стресса</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="module-card">
+          <div class="module-num">Модуль 4 · Неделя 4</div>
+          <div class="module-title">💬 Продажи через мессенджеры</div>
+          <ul class="module-list">
+            <li>WhatsApp как главный канал продаж турагента</li>
+            <li>Шаблоны переписки от заявки до оплаты</li>
+            <li>Как не потерять клиента пока он «думает»</li>
+            <li>Автоответы и напоминания: настраиваем систему</li>
+            <li>Telegram-канал: нужен ли и как вести</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="module-card">
+          <div class="module-num">Модуль 5 · Неделя 5–6</div>
+          <div class="module-title">📲 Личный бренд и Instagram</div>
+          <ul class="module-list">
+            <li>Образ эксперта: что публиковать, чтобы хотели к тебе</li>
+            <li>Контент-план турагента: 5 форматов постов</li>
+            <li>Сторис, которые продают — без танцев и воды</li>
+            <li>Как показывать результаты клиентов (этично)</li>
+            <li>Бесплатные методы привлечения в Instagram</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="module-card">
+          <div class="module-num">Модуль 6 · Неделя 6–7</div>
+          <div class="module-title">💰 Деньги и финансы</div>
+          <ul class="module-list">
+            <li>Как считать комиссию и не работать в минус</li>
+            <li>Средний чек: стратегии повышения без давления</li>
+            <li>Рассрочка, предоплата, полная оплата — как выстроить</li>
+            <li>ИП или самозанятость: что выгоднее турагенту</li>
+            <li>Как вести простую финансовую таблицу</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="module-card">
+          <div class="module-num">Модуль 7 · Неделя 7</div>
+          <div class="module-title">🔄 Повторные продажи</div>
+          <ul class="module-list">
+            <li>Система возврата клиента: 3 касания после тура</li>
+            <li>Поздравления, напоминания, горящие предложения</li>
+            <li>Как получать рекомендации — просить правильно</li>
+            <li>CRM для турагента: бесплатные инструменты</li>
+            <li>База клиентов как главный актив твоего бизнеса</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="module-card">
+          <div class="module-num">Модуль 8 · Неделя 8</div>
+          <div class="module-title">⚡ Сложные ситуации</div>
+          <ul class="module-list">
+            <li>Что делать если тур отменили или перенесли</li>
+            <li>Как вернуть деньги клиенту — и сохранить его</li>
+            <li>Конфликтный клиент: разбор реальных кейсов</li>
+            <li>Страховки: что нужно знать обязательно</li>
+            <li>Итоговый разбор твоего кейса с Викторией</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Бонусные блоки -->
+    <div class="row g-4 mt-2">
+      <div class="col-12">
+        <div style="background:linear-gradient(90deg,var(--dark),#0a2a5e);border-radius:20px;padding:2rem 2.4rem;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:2rem;">
+          <div style="font-size:2.8rem;">🎁</div>
+          <div class="flex-grow-1">
+            <h5 class="text-white fw-bold mb-1">3 бонусных блока в подарок</h5>
+            <div class="d-flex flex-wrap gap-3 mt-2">
+              <span style="background:rgba(255,255,255,.1);border-radius:8px;padding:.35rem .9rem;font-size:.83rem;">📋 Шаблон договора с клиентом</span>
+              <span style="background:rgba(255,255,255,.1);border-radius:8px;padding:.35rem .9rem;font-size:.83rem;">🗓️ Контент-план на 30 дней</span>
+              <span style="background:rgba(255,255,255,.1);border-radius:8px;padding:.35rem .9rem;font-size:.83rem;">📞 Скрипты звонков и переписки</span>
+              <span style="background:rgba(255,255,255,.1);border-radius:8px;padding:.35rem .9rem;font-size:.83rem;">🌍 Гид по 15 направлениям от Виктории</span>
+              <span style="background:rgba(255,255,255,.1);border-radius:8px;padding:.35rem .9rem;font-size:.83rem;">💼 Таблица учёта клиентов и продаж</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- РЕЗУЛЬТАТЫ ВЫПУСКНИКОВ -->
+<section id="results">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-label">После курса</p>
+      <h2 class="section-title">Что будет через 2 месяца</h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="result-card">
+          <div class="result-icon">💼</div>
+          <h5 class="fw-bold">Первая продажа</h5>
+          <p class="text-muted small">97% выпускников закрывают первую сделку ещё во время обучения. Средняя комиссия — от 8 000 до 25 000 ₽ с тура.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="result-card">
+          <div class="result-icon">📱</div>
+          <h5 class="fw-bold">Рабочий Instagram</h5>
+          <p class="text-muted small">Оформленный профиль с контентом, который привлекает клиентов. Первые подписчики и заявки из соцсетей.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="result-card">
+          <div class="result-icon">🤝</div>
+          <h5 class="fw-bold">База клиентов</h5>
+          <p class="text-muted small">Первые 10–20 реальных клиентов и система, которая генерирует повторные заявки через сарафанное радио.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="result-card">
+          <div class="result-icon">📋</div>
+          <h5 class="fw-bold">Готовые шаблоны</h5>
+          <p class="text-muted small">Скрипты продаж, договоры, переписки — всё готово к использованию. Не нужно изобретать велосипед.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="result-card">
+          <div class="result-icon">🔐</div>
+          <h5 class="fw-bold">Юридическая защита</h5>
+          <p class="text-muted small">Знаешь свои права и обязанности, умеешь грамотно оформить сделку и не боишься сложных ситуаций.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="result-card">
+          <div class="result-icon">👥</div>
+          <h5 class="fw-bold">Закрытое сообщество</h5>
+          <p class="text-muted small">Доступ в чат выпускников: помощь, кейсы, горящие предложения от коллег. Поддержка после окончания курса.</p>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ОБ АВТОРЕ -->
+<section id="author" class="author-section text-white">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-4 text-center">
+        <img src="startlogo.jpg" alt="Виктория Ряховская" class="author-img mb-4"/>
+        <div class="row g-3 justify-content-center">
+          <div class="col-6"><div class="badge-stat"><div class="n">30+</div><div class="l">стран лично</div></div></div>
+          <div class="col-6"><div class="badge-stat"><div class="n">10+</div><div class="l">лет в туризме</div></div></div>
+          <div class="col-6"><div class="badge-stat"><div class="n">5 000</div><div class="l">туристов</div></div></div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <p class="section-label" style="color:var(--accent);">Об авторе курса</p>
+        <h2 class="section-title text-white">Виктория Ряховская</h2>
+        <div class="divider" style="margin-left:0;"></div>
+        <p class="fs-5 mb-3" style="color:rgba(255,255,255,.85);">Я начинала так же, как ты — без опыта, без связей в туризме, с большим желанием и кучей вопросов. За 10+ лет я прошла путь от новичка до эксперта с собственным брендом Vikki Travel.</p>
+        <p class="mb-3" style="color:rgba(255,255,255,.75);">Я лично посетила более 30 стран, проверила 3 000 отелей и отправила в путешествие более 5 000 туристов. Когда я создавала этот курс, я думала об одном: <strong style="color:#fff;">что я сама хотела бы знать в самом начале?</strong></p>
+        <p class="mb-4" style="color:rgba(255,255,255,.75);">В курсе нет ничего лишнего. Только то, что работает прямо сейчас — проверено на моей практике.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <div class="d-flex align-items-center gap-2"><span style="color:var(--accent);">✔</span><span style="color:rgba(255,255,255,.8);">Личная поддержка во время обучения</span></div>
+          <div class="d-flex align-items-center gap-2"><span style="color:var(--accent);">✔</span><span style="color:rgba(255,255,255,.8);">Разбор твоих реальных кейсов</span></div>
+          <div class="d-flex align-items-center gap-2"><span style="color:var(--accent);">✔</span><span style="color:rgba(255,255,255,.8);">Не теория — живой опыт</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- СТОИМОСТЬ -->
+<section id="price">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-label">Инвестиция в себя</p>
+      <h2 class="section-title">Стоимость курса</h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row justify-content-center g-4">
+      <div class="col-md-5">
+        <div class="price-card">
+          <div class="price-badge">🔥 Самый популярный</div>
+          <div class="text-center mb-4 mt-2">
+            <h4 class="fw-bold mb-1">Полный курс</h4>
+            <p class="text-muted small">2 месяца · Онлайн · Поддержка куратора</p>
+            <div class="d-flex align-items-end justify-content-center gap-1 mt-3">
+              <span class="price-num">9 999</span>
+              <span style="font-size:1.5rem;font-weight:700;color:var(--primary);padding-bottom:10px;">₽</span>
+            </div>
+            <p class="text-muted small">или <strong>4 999 ₽ × 2</strong> платежа</p>
+          </div>
+          <div class="mb-4">
+            <div class="check-item"><span class="check-icon">✔</span><span class="small">8 модулей + 3 бонусных блока</span></div>
+            <div class="check-item"><span class="check-icon">✔</span><span class="small">Доступ к материалам навсегда</span></div>
+            <div class="check-item"><span class="check-icon">✔</span><span class="small">Личная поддержка Виктории Ряховской</span></div>
+            <div class="check-item"><span class="check-icon">✔</span><span class="small">Разбор твоего реального кейса</span></div>
+            <div class="check-item"><span class="check-icon">✔</span><span class="small">Шаблоны договоров и скриптов</span></div>
+            <div class="check-item"><span class="check-icon">✔</span><span class="small">Закрытый чат выпускников</span></div>
+            <div class="check-item"><span class="check-icon">✔</span><span class="small">Сертификат турагента по окончании</span></div>
+            <div class="check-item"><span class="check-icon">✔</span><span class="small">Гид по 15 лучшим направлениям</span></div>
+          </div>
+          <a href="#enroll" class="btn btn-accent w-100 py-3 fs-5">Записаться на курс →</a>
+          <p class="text-center text-muted small mt-2 mb-0">Места ограничены · Следующий поток — скоро</p>
+        </div>
+      </div>
+      <div class="col-md-4 d-flex flex-column gap-3 justify-content-center">
+        <div style="background:#f8faff;border-radius:20px;padding:1.6rem;">
+          <h6 class="fw-bold mb-2">💡 Окупается с первой продажи</h6>
+          <p class="small text-muted mb-0">Средняя комиссия с одного тура — 8 000–25 000 ₽. Первая же сделка закроет стоимость курса.</p>
+        </div>
+        <div style="background:#f8faff;border-radius:20px;padding:1.6rem;">
+          <h6 class="fw-bold mb-2">🔒 Гарантия результата</h6>
+          <p class="small text-muted mb-0">Если после выполнения всех заданий ты не получишь первую заявку — вернём деньги. Мы уверены в программе.</p>
+        </div>
+        <div style="background:#f8faff;border-radius:20px;padding:1.6rem;">
+          <h6 class="fw-bold mb-2">📅 Гибкий старт</h6>
+          <p class="small text-muted mb-0">Проходишь в своём темпе. Все материалы доступны сразу после оплаты. Никаких дедлайнов.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:#f4f8fe;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-label">Часто спрашивают</p>
+      <h2 class="section-title">Ответы на вопросы</h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="accordion" id="faqAccordion">
+
+          <div class="accordion-item faq-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#f1">
+                Нужен ли опыт в туризме для прохождения курса?
+              </button>
+            </h2>
+            <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Нет. Курс построен с нуля — от базовых понятий до первой продажи. Среди моих выпускников есть бухгалтеры, учителя, мамы в декрете и инженеры. Опыт не нужен — нужно желание.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item faq-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2">
+                Сколько времени в день нужно уделять обучению?
+              </button>
+            </h2>
+            <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">1–2 часа в день. Курс спроектирован под занятых людей. Все материалы доступны в записи — смотришь когда удобно: утром, вечером или в выходные.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item faq-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3">
+                Нужно ли открывать ИП, чтобы работать турагентом?
+              </button>
+            </h2>
+            <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">На начальном этапе можно работать как самозанятый — это проще и дешевле. В модуле 6 подробно разберём варианты: ИП, самозанятость, работа под агентским договором. Выберешь то, что подходит тебе.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item faq-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f4">
+                Когда я смогу сделать первую продажу?
+              </button>
+            </h2>
+            <div id="f4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">97% студентов делают первую продажу ещё в процессе обучения — на 4–6 неделе. Мы специально выстраиваем программу так, чтобы ты начал(а) практиковаться с первой же недели, а не после окончания курса.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item faq-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f5">
+                Есть ли поддержка после курса?
+              </button>
+            </h2>
+            <div id="f5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Да. После окончания ты попадаешь в закрытый чат выпускников, где можно задавать вопросы, делиться кейсами и получать поддержку коллег. Я лично отвечаю на вопросы в чате.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item faq-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f6">
+                Можно ли вернуть деньги, если курс не подойдёт?
+              </button>
+            </h2>
+            <div id="f6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Если ты выполнишь все задания курса и при этом не получишь ни одной заявки от клиентов — мы вернём деньги в полном объёме. Это честная гарантия результата. За 5 лет проведения курса ей воспользовались 0 человек.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФОРМА ЗАПИСИ -->
+<section id="enroll" class="enroll-section text-white">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 text-center">
+        <h2 class="fw-bold text-white mb-2" style="font-size:2.1rem;">Записаться на курс</h2>
+        <p class="mb-4 opacity-75 fs-5">Оставьте заявку — свяжемся в течение 15 минут и расскажем всё о программе</p>
+        <form id="trainingForm" class="row g-3 text-start" onsubmit="sendTrainingForm(event)">
+          <div class="col-sm-6">
+            <label class="text-white-50 small mb-1">Ваше имя *</label>
+            <input type="text" name="t_name" class="form-control" placeholder="Имя" required/>
+          </div>
+          <div class="col-sm-6">
+            <label class="text-white-50 small mb-1">Телефон *</label>
+            <input type="tel" name="t_phone" class="form-control" placeholder="+7 (___) ___-__-__" required/>
+          </div>
+          <div class="col-12">
+            <label class="text-white-50 small mb-1">Откуда вы узнали о курсе?</label>
+            <select name="t_source" class="form-control" style="border-radius:12px;padding:.8rem 1.1rem;border:2px solid transparent;">
+              <option value="">Выберите</option>
+              <option>Instagram</option>
+              <option>Telegram</option>
+              <option>Рекомендация знакомых</option>
+              <option>Основной сайт Vikki Travel</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <!-- Согласие ПД -->
+          <div class="col-12">
+            <div class="d-flex align-items-start gap-3" style="background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px;">
+              <input type="checkbox" id="pdConsentT" required
+                style="width:20px;height:20px;min-width:20px;margin-top:2px;accent-color:var(--accent);cursor:pointer;"/>
+              <label for="pdConsentT" class="small" style="color:rgba(255,255,255,.8);cursor:pointer;line-height:1.6;">
+                Я даю согласие на обработку персональных данных в соответствии с
+                <a href="#" onclick="event.preventDefault();new bootstrap.Modal(document.getElementById('pdModal')).show();"
+                  style="color:var(--accent);font-weight:600;text-decoration:underline;">Политикой конфиденциальности</a>
+              </label>
+            </div>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-accent w-100 py-3 fs-5">📚 Хочу обучаться →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-4 align-items-center">
+      <div class="col-md-6">
+        <div style="font-size:1.7rem;font-weight:900;margin-bottom:8px;">Vikki<span style="color:var(--accent);">Travel</span></div>
+        <p class="small mb-0">Обучение турагентов от Виктории Ряховской.</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <a href="tel:+79658010940" class="text-white text-decoration-none d-block mb-1 fw-semibold">+7 965 801-09-40</a>
+        <div class="d-flex gap-2 justify-content-md-end mt-2">
+          <a href="https://wa.me/78657010940" target="_blank" style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:1.1rem;transition:.2s;" class="social-wa"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://t.me/vikki_travel_Bot" target="_blank" style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:1.1rem;" ><i class="fab fa-telegram"></i></a>
+        </div>
+        <a href="index.html" class="btn btn-outline-w btn-sm mt-3 px-4">← На главную</a>
+      </div>
+    </div>
+    <hr style="border-color:rgba(255,255,255,.1);"/>
+    <p class="text-center small mb-0 opacity-40">© 2025 Vikki Travel · Виктория Ряховская. Все права защищены.</p>
+  </div>
+</footer>
+
+<!-- STICKY CTA -->
+<div id="stickyCta">
+  <p>🎓 <strong>Записаться на курс</strong> — Виктория Ряховская ответит лично</p>
+  <a href="#enroll" class="btn btn-accent btn-sm px-4" onclick="hideStickyForever()">Записаться</a>
+  <button class="sticky-close" onclick="hideStickyForever()">✕</button>
+</div>
+
+<!-- WA -->
+<div class="wa-btn"><a href="https://wa.me/78657010940" target="_blank"><i class="fab fa-whatsapp"></i></a></div>
+<div id="toast">✅ Заявка отправлена!</div>
+
+<!-- МОДАЛЬНОЕ ОКНО СОГЛАСИЯ НА ПД -->
+<div class="modal fade" id="pdModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg">
+    <div class="modal-content" style="border-radius:20px;overflow:hidden;">
+      <div class="modal-header" style="background:var(--dark);border:none;">
+        <h5 class="modal-title text-white fw-bold"><i class="fa fa-shield-alt me-2" style="color:var(--accent);"></i>Согласие на обработку персональных данных</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4" style="font-size:.92rem;line-height:1.7;color:#333;">
+        <p><strong>Настоящим</strong> я, субъект персональных данных, в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных», даю своё согласие индивидуальному предпринимателю <strong>Ряховской Виктории</strong> (далее — Оператор) на обработку моих персональных данных.</p>
+        <h6 class="fw-bold mt-3">1. Перечень персональных данных</h6>
+        <p>Фамилия, имя, отчество; номер телефона; иные сведения, добровольно предоставленные мной в форме заявки.</p>
+        <h6 class="fw-bold mt-3">2. Цели обработки</h6>
+        <ul><li>Запись на курс обучения турагентов;</li><li>Консультирование по программе обучения;</li><li>Исполнение договорных обязательств.</li></ul>
+        <h6 class="fw-bold mt-3">3. Срок действия</h6>
+        <p>С момента предоставления до момента отзыва. Отзыв — письменное заявление на контакты Оператора.</p>
+        <h6 class="fw-bold mt-3">4. Контакты Оператора</h6>
+        <p>Телефон: +7 965 801-09-40 · Telegram: @vikki_travel_Bot</p>
+      </div>
+      <div class="modal-footer border-0 pb-4 px-4">
+        <button type="button" class="btn btn-accent px-4" data-bs-dismiss="modal"
+          onclick="document.getElementById('pdConsentT').checked=true;">✅ Согласен(на), закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function showToast(msg){const t=document.getElementById("toast");t.innerHTML=msg;t.style.display="block";setTimeout(()=>{t.style.display="none";},5000);}
+
+);
+function hideStickyForever(){_sh=true;const b=document.getElementById("stickyCta");if(b)b.classList.remove("visible");}
+const TG_BOT_TOKEN = "8145033398:AAHDxqsck-fLCWvYlTvbWPZj4JTE2zTxyGI";
+const TG_CHAT_ID   = "926498950";
+const SHEET_URL    = "https://script.googleusercontent.com/macros/echo?user_content_key=AY5xjrTTJcFlOGZEGe8UDfsGc4i9liyPxjoS2VCL7skaCU50BSlbOiQ8Ip55xqys3tGMw8xe1QxlY5aTs9cW2ds39y7JIEbA4-mPO5dXblP0IpvXws3t6zlTafLiZ4skDIhqaXAGPH6DWnKUcPN2IL61DRoJxJo_6YZjonjS3dOIz9HMgMKQLRcQx5Fn3UicAJJ6fhrBuGfjnZpktSHEbJH-SrBI6XPGJ2IafxjKbHt0bmDqBCZzx5hqIegku9sCpV02jnS5CmtdX1-gI6QCE7WdBmaOmEQxppbABQ8h-1AB&lib=M6HW5PCLLTQ487_9VeUevYMtuXWQYznP-";
+
+function showToast(msg){
+  const el=document.getElementById("toast");
+  if(!el)return;
+  el.innerHTML=msg; el.style.display="block";
+  setTimeout(()=>el.style.display="none",5000);
+}
+async function sendTelegram(text){
+  try{
+    await fetch("https://api.telegram.org/bot"+TG_BOT_TOKEN+"/sendMessage",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({chat_id:TG_CHAT_ID,text:text,parse_mode:"Markdown"})
+    });
+  }catch(e){console.warn("TG:",e);}
+}
+async function sendSheets(row){
+  if(!SHEET_URL||SHEET_URL.includes("ВСТАВЬ"))return;
+  try{
+    await fetch(SHEET_URL,{
+      method:"POST",mode:"no-cors",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(row)
+    });
+    console.log("📊 Sheets OK");
+  }catch(e){console.warn("Sheets:",e);}
+}
+
+async function sendTrainingForm(e){
+  e.preventDefault();
+  const form=document.getElementById("trainingForm");
+  const btn=form.querySelector("button[type=submit]");
+  const orig=btn.innerHTML;
+  btn.disabled=true; btn.innerHTML="⏳ Отправляем...";
+  const d=Object.fromEntries(new FormData(form).entries());
+  const now=new Date().toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  const msg=[
+    "📚 *ЗАЯВКА НА ОБУЧЕНИЕ*",
+    "━━━━━━━━━━━━━━━━━━━━━━━",
+    "👤 Имя: "+(d.t_name||"—"),
+    "📞 Телефон: "+(d.t_phone||"—"),
+    "📣 Источник: "+(d.t_source||"не указан"),
+    "✅ Согласие на ПД: получено",
+    "━━━━━━━━━━━━━━━━━━━━━━━",
+    "🕐 "+now,
+    "🌐 Страница: training.html"
+  ].join("\n");
+  try{
+    await sendTelegram(msg);
+    await sendSheets({type:"training",name:d.t_name,phone:d.t_phone,source:d.t_source});
+    form.reset();
+    btn.innerHTML="✅ Заявка отправлена!"; btn.style.background="#27ae60";
+    showToast("✅ Заявка принята! Виктория Ряховская свяжется с вами в ближайшее время.");
+    setTimeout(()=>{btn.disabled=false;btn.innerHTML=orig;btn.style.background="";},4000);
+  }catch(err){
+    btn.disabled=false; btn.innerHTML=orig;
+    showToast("⚠️ Ошибка. Напишите нам в Telegram напрямую.");
+    console.error("sendTrainingForm:",err);
+  }
+}
+</script>
+</body>
+</html>
