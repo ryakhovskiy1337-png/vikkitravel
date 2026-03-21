@@ -1,0 +1,156 @@
+// Prisma schema for English Learning TMA
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CEFRLevel {
+  A1
+  A2
+  B1
+  B2
+  C1
+}
+
+enum ExerciseType {
+  MULTIPLE_CHOICE
+  WORD_ORDER
+  CLOZE_TEST
+  LISTEN_AND_TYPE
+}
+
+model User {
+  id                Int       @id @default(autoincrement())
+  telegramId        BigInt    @unique
+  username          String?
+  firstName         String?
+  lastName          String?
+  languageCode      String    @default("en")
+  cefrLevel         CEFRLevel @default(A1)
+  xp                Int       @default(0)
+  level             Int       @default(1)
+  streak            Int       @default(0)
+  lastActiveDate    DateTime?
+  dailyGoal         Int       @default(10)
+  dailyProgress     Int       @default(0)
+  frozenStreak      Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  
+  userWords         UserWord[]
+  userAchievements  UserAchievement[]
+  exerciseSessions  ExerciseSession[]
+  
+  @@index([telegramId])
+}
+
+model Word {
+  id          Int       @id @default(autoincrement())
+  word        String
+  translation String
+  transcription String?
+  example     String?
+  audioUrl    String?
+  cefrLevel   CEFRLevel
+  category    String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  userWords   UserWord[]
+  
+  @@unique([word, cefrLevel])
+  @@index([cefrLevel])
+  @@index([category])
+}
+
+model UserWord {
+  id              Int       @id @default(autoincrement())
+  userId          Int
+  wordId          Int
+  easeFactor      Float     @default(2.5)
+  interval        Int       @default(0)
+  repetitions     Int       @default(0)
+  nextReviewDate  DateTime  @default(now())
+  lastReviewedAt  DateTime?
+  masteryLevel    Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  word            Word      @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, wordId])
+  @@index([userId, nextReviewDate])
+  @@index([nextReviewDate])
+}
+
+model Achievement {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String
+  type        String
+  threshold   Int
+  icon        String?
+  createdAt   DateTime  @default(now())
+  
+  userAchievements UserAchievement[]
+}
+
+model UserAchievement {
+  id             Int       @id @default(autoincrement())
+  userId         Int
+  achievementId  Int
+  unlockedAt     DateTime  @default(now())
+  
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement    Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, achievementId])
+}
+
+model ExerciseSession {
+  id              Int          @id @default(autoincrement())
+  userId          Int
+  exerciseType    ExerciseType
+  wordsCount      Int
+  correctAnswers  Int
+  xpEarned        Int
+  duration        Int
+  completedAt     DateTime     @default(now())
+  
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([completedAt])
+}
+
+model GrammarRule {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String
+  examples    String
+  cefrLevel   CEFRLevel
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  @@index([cefrLevel])
+}
+
+model QuizQuestion {
+  id          Int       @id @default(autoincrement())
+  question    String
+  options     String
+  correctAnswer String
+  explanation String?
+  cefrLevel   CEFRLevel
+  category    String
+  createdAt   DateTime  @default(now())
+  
+  @@index([cefrLevel])
+  @@index([category])
+}
