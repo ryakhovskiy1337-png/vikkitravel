@@ -1,0 +1,192 @@
+```
+# Dependencies
+node_modules/
+.pnpm-store/
+.npm/
+.yarn/
+
+# Build outputs
+dist/
+build/
+coverage/
+.nyc_output/
+.eslintcache
+
+# Environment variables
+.env
+.env.local
+.env.*
+!.env.example
+
+# TypeScript/JavaScript
+*.tsbuildinfo
+*.js.map
+*.jsx.map
+*.ts.map
+
+# Prisma
+prisma/migrations/
+prisma/sqlite.db*
+prisma/.env
+
+# Runtime
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Cache
+.cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Compiled JavaScript
+lib/
+out/
+
+# Next.js
+.next/
+out/
+
+# Nuxt.js
+.nuxt/
+.output/
+
+# Vue
+.vuepress/dist
+.static/
+
+# Svelte
+.svelte-kit/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+env/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+target/
+.gradle/
+build/
+
+# C/C++
+*.o
+*.a
+*.so
+*.dll
+*.exe
+*.out
+
+# Go
+*.exe
+*.test
+*.prof
+go.mod.bak
+go.sum.bak
+
+# Ruby
+*.gem
+*.rbc
+.rbx/
+.bundle/
+vendor/bundle/
+Gemfile.lock
+
+# Rust
+Cargo.lock
+target/
+
+# .NET
+bin/
+obj/
+out/
+*.sln
+*.csproj.user
+*.userosscache
+*.suo
+
+# Julia
+.julia/
+deps/
+
+# Zig
+zig-cache/
+zig-out/
+
+# Elixir
+mix.lock
+.eex.swp
+.elixir_swapper
+.erlang.cookie
+.plt
+_implements
+
+# PHP
+vendor/
+
+# C#
+*.userprefs
+*.pidb
+*.suo
+*.user
+*.aps
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+*.userprefs
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Tt]emp/
+[Tt]est[Rr]esults/
+```
